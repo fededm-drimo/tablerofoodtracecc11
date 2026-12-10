@@ -144,6 +144,7 @@
     .grp { height: 36px; }
   }
 </style>
+
 </head>
 <body>
 <main class="page">
@@ -156,7 +157,7 @@
     <div class="headrow">
       <div>
         <h1>FoodTrace Control de Cambios 1.1 (Offline-Borradores-Aprobadores)</h1>
-        <p class="sub">Control de cambio para Aramark. El día 0 es el lunes 7 de diciembre (kick-off), cada día N cuenta días corridos desde ahí, y los fines de semana y feriados no son días de trabajo.</p>
+        <p class="sub">Control de cambio para Aramark. El día 0 es el lunes 7 de diciembre (kick-off), cada día N cuenta días corridos desde ahí, y los fines de semana y feriados no son días de trabajo. Cada módulo tiene su propio UAT con Aramark: conectividad el 28 de diciembre, para salir a producción antes, y borradores y aprobadores el 11 de enero.</p>
       </div>
     </div>
   </header>
@@ -236,8 +237,8 @@
       ],
       extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos, el armado sin señal en PC y en tablet en modo avión y la API de borradores, con demo interna.' },
     { id: 'E2', name: 'Offline completo en producción', hito: 'H2', status: 'pendiente', span: [14, 18],
-      marks: [{ d: 17, t: 'qa' }, { d: 18, t: 'prod' }],
-      chips: [{ t: 'qa', n: 17, l: 'QA (pruebas en tablet)' }, { t: 'prod', n: 18, l: 'Producción (H2)' }],
+      marks: [{ d: 17, t: 'demo' }, { d: 18, t: 'prod' }],
+      chips: [{ t: 'uat', n: 17, l: 'UAT de conectividad (pruebas en tablet de Aramark)' }, { t: 'prod', n: 18, l: 'Producción (H2)' }],
       rows: [
         { k: 'FT1-8', segs: [[14, 17]] },
         { k: 'FT1-9', segs: [[15, 17]] },
@@ -247,7 +248,7 @@
         { k: 'FT1-16', segs: [[14, 14]], note: 'migración de P2 en QA' },
         { k: 'FT1-22', segs: [[14, 14]], note: 'tabla de auditoría' }
       ],
-      extra: 'Pruebas en la tablet de Aramark en {17} y paso a producción en {18}, con demo y guía para usuarios.' },
+      extra: 'UAT de conectividad con Aramark en {17}, con pruebas en su tablet, y paso a producción en {18}, con demo y guía para usuarios. Es un UAT propio, separado del de borradores y aprobadores.' },
     { id: 'E3', name: 'P1 y P2 completos en QA', hito: '', status: 'pendiente', span: [21, 25],
       marks: [{ d: 25, t: 'qa' }],
       chips: [{ t: 'qa', n: 25, l: 'QA (demo a Aramark)' }],
@@ -267,21 +268,23 @@
       extra: 'En {25} se verifica la migración de aprobadores en QA y se hace la demo a Aramark para validar las reglas.' },
     { id: 'E4', name: 'Cierre: regresión, UAT y producción', hito: 'H3', status: 'pendiente', span: [28, 32],
       marks: [{ d: 30, t: 'demo' }, { d: 31, t: 'prod' }, { d: 32, t: 'demo' }],
-      chips: [{ t: 'demo', n: 30, l: 'UAT' }, { t: 'prod', n: 31, l: 'Producción (H3)' }, { t: 'demo', n: 32, l: 'Acta' }],
+      chips: [{ t: 'uat', n: 30, l: 'UAT de borradores y aprobadores' }, { t: 'prod', n: 31, l: 'Producción (H3)' }, { t: 'demo', n: 32, l: 'Acta' }],
       rows: [
         { label: 'Regresión completa en PC y tablet', segs: [[28, 29]] },
-        { label: 'UAT con Aramark', segs: [[30, 30]] },
+        { label: 'UAT de P1 y P2 con Aramark', segs: [[30, 30]] },
         { label: 'Paso a producción de P1 y P2', segs: [[31, 31]] },
         { label: 'Cierre técnico, acta y estabilización', segs: [[32, 32]] }
       ],
-      extra: 'Salen a producción todas las historias de P1 y P2 (FT1-13 a FT1-23). En {32} se firma el acta de aceptación y parte la semana de estabilización.' }
+      extra: 'En {30} Aramark hace el UAT de borradores y aprobadores, y en {31} salen a producción todas las historias de P1 y P2 (FT1-13 a FT1-23). En {32} se firma el acta de aceptación y parte la semana de estabilización.' }
   ];
 
   var HITOS = [
     { d: 11, t: 'qa', l: 'QA' },
     { d: 14, t: 'prod', l: 'H1 · Producción', row2: true },
+    { d: 17, t: 'demo', l: 'UAT conectividad', row2: true },
     { d: 18, t: 'prod', l: 'H2 · Producción' },
     { d: 25, t: 'qa', l: 'QA' },
+    { d: 30, t: 'demo', l: 'UAT P1 y P2', row2: true },
     { d: 31, t: 'prod', l: 'H3 · Producción' }
   ];
   var VLINES = [{ d: 11, c: 'qa' }, { d: 14, c: 'prod' }, { d: 18, c: 'prod' }, { d: 25, c: 'qa' }, { d: 31, c: 'prod' }];
@@ -355,8 +358,8 @@
     cards.textContent = '';
     [
       { tag: 'H1 · Mejora de conexión', n: 14, g: 'E1', what: 'Reintentos, aviso sin conexión y sesión de 12 h', qa: T('QA: {11}, antes de la puesta en producción') },
-      { tag: 'H2 · Operación sin señal', n: 18, g: 'E2', what: 'Armado y recepción sin señal, Revisión y Envío/cierre resilientes', qa: T('QA: {11} el armado y {17} el offline completo, con pruebas en la tablet') },
-      { tag: 'H3 · P1 y P2', n: 31, g: 'E4', what: 'Borradores con doble guardado y aprobadores de respaldo', qa: T('QA completo con demo a Aramark: {25}') }
+      { tag: 'H2 · Operación sin señal', n: 18, g: 'E2', what: 'Armado y recepción sin señal, Revisión y Envío/cierre resilientes', qa: T('UAT de conectividad: {17}, con pruebas en la tablet de Aramark') },
+      { tag: 'H3 · P1 y P2', n: 31, g: 'E4', what: 'Borradores con doble guardado y aprobadores de respaldo', qa: T('QA con demo a Aramark: {25}. UAT de borradores y aprobadores: {30}') }
     ].forEach(function (c) {
       var grp = GROUPS.filter(function (x) { return x.id === c.g; })[0];
       var card = el('div', 'card');
@@ -431,9 +434,10 @@
       lab.appendChild(el('div', 't', gr.id + ' · ' + gr.name + (gr.hito ? ' (' + gr.hito + ')' : '')));
       var dd = el('div', 'd');
       dd.appendChild(badge(gr.status));
-      var ds = [], qs = [], ps = [];
-      gr.chips.forEach(function (c) { if (c.t === 'qa') qs.push(off(c.n)); if (c.t === 'prod') ps.push(off(c.n)); });
+      var ds = [], qs = [], us = [], ps = [];
+      gr.chips.forEach(function (c) { if (c.t === 'qa') qs.push(off(c.n)); if (c.t === 'uat') us.push(off(c.n)); if (c.t === 'prod') ps.push(off(c.n)); });
       if (qs.length) ds.push('QA día ' + qs.join(' y '));
+      if (us.length) ds.push('UAT día ' + us.join(' y '));
       if (ps.length) ds.push('prod. día ' + ps.join(' y '));
       dd.appendChild(el('span', '', ds.join(' · ')));
       lab.appendChild(dd);
@@ -528,5 +532,6 @@
   render();
 })();
 </script>
+
 </body>
 </html>
