@@ -54,7 +54,8 @@
   .client b { font-size: 22px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg); }
   .headrow { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; margin-top: 18px; }
   h1 { font-family: var(--font-head); font-size: 28px; font-weight: 800; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.01em; text-wrap: balance; }
-  .sub { margin: 0; color: #cfcaf0; max-width: 66ch; }
+  .headrow > div { flex: 1 1 100%; min-width: 0; }
+  .sub { margin: 0; color: #cfcaf0; max-width: none; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 18px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; border-top: 3px solid var(--brand); }
   .card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -270,6 +271,7 @@
       marks: [{ d: 30, t: 'demo' }, { d: 31, t: 'prod' }, { d: 32, t: 'demo' }],
       chips: [{ t: 'uat', n: 30, l: 'UAT de borradores y aprobadores' }, { t: 'prod', n: 31, l: 'Producción (H3)' }, { t: 'demo', n: 32, l: 'Acta' }],
       rows: [
+        { label: 'UAT de conectividad (offline)', segs: [[17, 17]] },
         { label: 'Regresión completa en PC y tablet', segs: [[28, 29]] },
         { label: 'UAT de P1 y P2 con Aramark', segs: [[30, 30]] },
         { label: 'Paso a producción de P1 y P2', segs: [[31, 31]] },
