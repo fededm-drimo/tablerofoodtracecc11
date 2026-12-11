@@ -110,6 +110,7 @@
   .st .lab { font-size: 12.5px; }
   .st .k { flex: 0 0 auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 11.5px; padding: 1px 6px; border-radius: 4px; color: #fff; text-decoration: none; }
   .st .k.p3 { background: var(--p3); } .st .k.p1 { background: var(--p1); color: #161329; } .st .k.p2 { background: var(--p2); color: #161329; } .st .k.all { background: var(--all); color: #161329; }
+  .st .lab .bdg, .dv li .bdg { font-size: 9.5px; padding: 2px 6px; flex: 0 0 auto; }
   .st .tt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .st .tt small { color: var(--muted); }
   .bar { position: absolute; top: 7px; height: 16px; border-radius: 4px; z-index: 2; margin-left: 2px; }
@@ -142,6 +143,7 @@
     h1 { font-size: 22px; }
     header.top { padding: 16px; }
     .st .k { display: none; }
+    .st .lab .bdg { display: none; }
     .grp .lab .d { display: none; }
     .grp { height: 36px; }
   }
@@ -193,7 +195,7 @@
   <section class="deliv" id="deliv"></section>
 
   <p class="foot">Las historias son las del proyecto FT1 en Jira. Las barras muestran los días de trabajo que marca el plan técnico para cada una; una historia que continúa en otra semana aparece de nuevo en el entregable donde sigue. Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 10/12/2026 15:13 (hora de Chile)</p>
+  <p class="upd">Última actualización: 11/12/2026 14:17 (hora de Chile). Estados de las historias según Jira al <span id="jira">11/12/2026 14:17</span>.</p>
 </main>
 
 <script>
@@ -224,9 +226,12 @@
     'FT1-23': ['P2-08', 'Exportar aprobadores a Excel', 'p2']
   };
 
-  // status: pendiente | curso | entregado | demorado. Hoy todos pendientes.
+  // status: pendiente | curso | entregado | demorado. Un entregable está en curso si alguna de sus historias está en curso en Jira, entregado si todas están terminadas, y demorado si pasó su fecha de QA o producción sin terminar.
+  // Estado de cada historia en Jira (proyecto FT1). Las que no figuran están en "Por hacer" (pendiente).
+  var STORY_ST = { 'FT1-7': 'curso', 'FT1-8': 'curso' };
+
   var GROUPS = [
-    { id: 'E1', name: 'Mejora de conexión y núcleo offline', hito: 'H1', status: 'pendiente', span: [0, 14],
+    { id: 'E1', name: 'Mejora de conexión y núcleo offline', hito: 'H1', status: 'curso', span: [0, 14],
       marks: [{ d: 11, t: 'qa' }, { d: 14, t: 'prod' }],
       chips: [{ t: 'qa', n: 11, l: 'QA (mejora de conexión y armado sin señal)' }, { t: 'prod', n: 14, l: 'Producción (H1)' }],
       rows: [
@@ -239,7 +244,7 @@
         { k: 'FT1-13', segs: [[2, 2], [10, 10]], note: 'API de borradores en QA' }
       ],
       extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos, el armado sin señal en PC y en tablet en modo avión y la API de borradores, con demo interna.' },
-    { id: 'E2', name: 'Offline completo en producción', hito: 'H2', status: 'pendiente', span: [14, 18],
+    { id: 'E2', name: 'Offline completo en producción', hito: 'H2', status: 'curso', span: [14, 18],
       marks: [{ d: 17, t: 'demo' }, { d: 18, t: 'prod' }],
       chips: [{ t: 'uat', n: 17, l: 'UAT de conectividad (pruebas en tablet de Aramark)' }, { t: 'prod', n: 18, l: 'Producción (H2)' }],
       rows: [
@@ -461,6 +466,7 @@
           var a = el('a', 'k ' + info[2], row.k);
           a.href = 'https://drimo.atlassian.net/browse/' + row.k; a.target = '_blank'; a.rel = 'noopener';
           r2.lab.appendChild(a);
+          if (STORY_ST[row.k]) r2.lab.appendChild(badge(STORY_ST[row.k]));
           var tt = el('span', 'tt', info[1]);
           if (row.note) tt.appendChild(el('small', '', ' · ' + row.note));
           tt.title = row.k + ' · ' + info[0] + ' · ' + info[1] + (row.note ? ' (' + row.note + ')' : '');
@@ -520,6 +526,7 @@
         a.href = 'https://drimo.atlassian.net/browse/' + row.k; a.target = '_blank'; a.rel = 'noopener';
         li.appendChild(a);
         li.appendChild(el('span', '', STORIES[row.k][1]));
+        if (STORY_ST[row.k]) li.appendChild(badge(STORY_ST[row.k]));
         ul.appendChild(li);
       });
       if (gr.id === 'E4') {
