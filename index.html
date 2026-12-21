@@ -66,7 +66,7 @@
   .card .qa { color: var(--muted); font-size: 13px; margin: 0; }
   .bdg { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 8px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.01em;
     color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
-  .bdg.pendiente { --c: var(--st-pend); } .bdg.curso { --c: var(--st-run); } .bdg.entregado { --c: var(--st-done); } .bdg.demorado { --c: var(--st-late); }
+  .bdg.pendiente { --c: var(--st-pend); } .bdg.curso { --c: var(--st-run); } .bdg.entregado, .bdg.listo { --c: var(--st-done); } .bdg.demorado { --c: var(--st-late); }
   .note { margin-top: 14px; background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(205, 105, 100, 0.28); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
   .note strong { font-weight: 700; }
   .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 8px; font-size: 12px; color: var(--muted); align-items: center; }
@@ -135,6 +135,12 @@
   .dv li a:hover { text-decoration-color: currentColor; }
   .dv li a:focus-visible { outline: 2px solid var(--brand-l); outline-offset: 2px; border-radius: 2px; }
   .dv li span { min-width: 0; }
+  .dv li .ttl { flex: 1 1 auto; }
+  .dv li .meta { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .dv li .tg { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .dv p.jira { margin: 0 0 10px; font-size: 12.5px; color: var(--fg); }
+  .prog { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .prog b { color: var(--fg); font-weight: 700; }
   .dv p.extra { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; }
   .upd { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); opacity: 0.8; font-variant-numeric: tabular-nums; }
   .foot { margin-top: 28px; color: var(--muted); font-size: 12.5px; max-width: 78ch; }
@@ -167,6 +173,7 @@
   </header>
 
   <section class="cards" id="cards" aria-label="Puesta en producción por hito"></section>
+  <p class="prog" id="prog"></p>
   <div id="notes"></div>
 
   <div class="legend" aria-label="Leyenda">
@@ -184,6 +191,7 @@
   <div class="legend" style="margin-top:0" aria-label="Estados">
     <span>Estados:</span>
     <span class="bdg pendiente">Pendiente</span>
+    <span class="bdg listo">Listo</span>
     <span class="bdg curso">En curso</span>
     <span class="bdg entregado">Entregado</span>
     <span class="bdg demorado">Demorado</span>
@@ -194,15 +202,15 @@
   <h2>Historias de cada entregable</h2>
   <section class="deliv" id="deliv"></section>
 
-  <p class="foot">Las historias son las del proyecto FT1 en Jira. Las barras muestran los días de trabajo que marca el plan técnico para cada una; una historia que continúa en otra semana aparece de nuevo en el entregable donde sigue. Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 11/12/2026 14:17 (hora de Chile). Estados de las historias según Jira al <span id="jira">11/12/2026 14:17</span>.</p>
+  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras muestran los días de trabajo que marca el plan técnico para cada una; una historia que continúa en otra semana aparece de nuevo en el entregable donde sigue. Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
+  <p class="upd">Última actualización: 21/12/2026 13:32 (hora de Chile). Estados de las historias según Jira al <span id="jira">21/12/2026 13:32</span>.</p>
 </main>
 
 <script>
 (function () {
   // Los días de los datos son "nominales": semana*7 + día de la semana (0 = lunes), como en el plan técnico.
   // off(n) los traduce al día N real (días corridos desde el kick-off), saltando fines de semana y feriados.
-  var STATES = { pendiente: 'Pendiente', curso: 'En curso', entregado: 'Entregado', demorado: 'Demorado' };
+  var STATES = { pendiente: 'Pendiente', curso: 'En curso', listo: 'Listo', entregado: 'Entregado', demorado: 'Demorado' };
   var STORIES = {
     'FT1-4':  ['P3-01', 'Resiliencia ante cortes de conexión', 'p3'],
     'FT1-5':  ['P3-02', 'Sesión que dura el turno', 'p3'],
@@ -228,10 +236,22 @@
 
   // status: pendiente | curso | entregado | demorado. Un entregable está en curso si alguna de sus historias está en curso en Jira, entregado si todas están terminadas, y demorado si pasó su fecha de QA o producción sin terminar.
   // Estado de cada historia en Jira (proyecto FT1). Las que no figuran están en "Por hacer" (pendiente).
-  var STORY_ST = { 'FT1-7': 'curso', 'FT1-8': 'curso' };
+  var STORY_ST = { 'FT1-4': 'listo', 'FT1-5': 'listo', 'FT1-6': 'listo', 'FT1-7': 'curso', 'FT1-8': 'listo', 'FT1-9': 'listo', 'FT1-10': 'listo', 'FT1-11': 'listo', 'FT1-12': 'listo' };
+  // Fecha y hora (Chile) en que Jira marcó cada historia como Listo.
+  var STORY_DONE = { 'FT1-4': '21/12 10:03', 'FT1-5': '21/12 10:03', 'FT1-6': '21/12 10:03', 'FT1-8': '21/12 10:03', 'FT1-9': '21/12 10:03', 'FT1-10': '21/12 10:03', 'FT1-11': '21/12 10:03', 'FT1-12': '21/12 10:02' };
+  // Hito de salida a producción de cada historia, según las etiquetas Hito1, Hito2 y Hito3 de Jira.
+  var STORY_HITO = { 'FT1-4': 1, 'FT1-5': 1, 'FT1-6': 2, 'FT1-7': 2, 'FT1-8': 2, 'FT1-9': 2, 'FT1-10': 2, 'FT1-11': 2, 'FT1-12': 2, 'FT1-13': 3, 'FT1-14': 3, 'FT1-15': 3, 'FT1-16': 3, 'FT1-17': 3, 'FT1-18': 3, 'FT1-19': 3, 'FT1-20': 3, 'FT1-21': 3, 'FT1-22': 3, 'FT1-23': 3 };
+  // Estado de un hito a partir de sus historias en Jira. (Demorado se marca a mano si pasa la fecha sin terminar.)
+  function hitoStatus(h) {
+    var ks = Object.keys(STORY_HITO).filter(function (k) { return STORY_HITO[k] === h; });
+    var done = 0, run = 0;
+    ks.forEach(function (k) { if (STORY_ST[k] === 'listo') done++; else if (STORY_ST[k] === 'curso') run++; });
+    var st = done === ks.length ? 'entregado' : (done + run > 0 ? 'curso' : 'pendiente');
+    return { st: st, done: done, run: run, total: ks.length };
+  }
 
   var GROUPS = [
-    { id: 'E1', name: 'Mejora de conexión y núcleo offline', hito: 'H1', status: 'curso', span: [0, 14],
+    { id: 'E1', jh: 1, name: 'Mejora de conexión y núcleo offline', hito: 'H1', status: 'curso', span: [0, 14],
       marks: [{ d: 11, t: 'qa' }, { d: 14, t: 'prod' }],
       chips: [{ t: 'qa', n: 11, l: 'QA (mejora de conexión y armado sin señal)' }, { t: 'prod', n: 14, l: 'Producción (H1)' }],
       rows: [
@@ -244,7 +264,7 @@
         { k: 'FT1-13', segs: [[2, 2], [10, 10]], note: 'API de borradores en QA' }
       ],
       extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos, el armado sin señal en PC y en tablet en modo avión y la API de borradores, con demo interna.' },
-    { id: 'E2', name: 'Offline completo en producción', hito: 'H2', status: 'curso', span: [14, 18],
+    { id: 'E2', jh: 2, name: 'Offline completo en producción', hito: 'H2', status: 'curso', span: [14, 18],
       marks: [{ d: 17, t: 'demo' }, { d: 18, t: 'prod' }],
       chips: [{ t: 'uat', n: 17, l: 'UAT de conectividad (pruebas en tablet de Aramark)' }, { t: 'prod', n: 18, l: 'Producción (H2)' }],
       rows: [
@@ -257,7 +277,7 @@
         { k: 'FT1-22', segs: [[14, 14]], note: 'tabla de auditoría' }
       ],
       extra: 'UAT de conectividad con Aramark en {17}, con pruebas en su tablet, y paso a producción en {18}, con demo y guía para usuarios. Es un UAT propio, separado del de borradores y aprobadores.' },
-    { id: 'E3', name: 'P1 y P2 completos en QA', hito: '', status: 'pendiente', span: [21, 25],
+    { id: 'E3', jh: 3, name: 'P1 y P2 completos en QA', hito: '', status: 'pendiente', span: [21, 25],
       marks: [{ d: 25, t: 'qa' }],
       chips: [{ t: 'qa', n: 25, l: 'QA (demo a Aramark)' }],
       rows: [
@@ -274,7 +294,7 @@
         { k: 'FT1-16', segs: [[24, 25]], note: 'mantenedor con respaldos' }
       ],
       extra: 'En {25} se verifica la migración de aprobadores en QA y se hace la demo a Aramark para validar las reglas.' },
-    { id: 'E4', name: 'Cierre: regresión, UAT y producción', hito: 'H3', status: 'pendiente', span: [28, 32],
+    { id: 'E4', jh: 3, name: 'Cierre: regresión, UAT y producción', hito: 'H3', status: 'pendiente', span: [28, 32],
       marks: [{ d: 30, t: 'demo' }, { d: 31, t: 'prod' }, { d: 32, t: 'demo' }],
       chips: [{ t: 'uat', n: 30, l: 'UAT de borradores y aprobadores' }, { t: 'prod', n: 31, l: 'Producción (H3)' }, { t: 'demo', n: 32, l: 'Acta' }],
       rows: [
@@ -286,6 +306,8 @@
       ],
       extra: 'En {30} Aramark hace el UAT de borradores y aprobadores, y en {31} salen a producción todas las historias de P1 y P2 (FT1-13 a FT1-23). En {32} se firma el acta de aceptación y parte la semana de estabilización.' }
   ];
+
+  GROUPS.forEach(function (g) { g.status = hitoStatus(g.jh).st; });
 
   var HITOS = [
     { d: 11, t: 'qa', l: 'QA' },
@@ -381,8 +403,19 @@
       card.appendChild(big);
       card.appendChild(el('p', 'what', c.what));
       card.appendChild(el('p', 'qa', c.qa));
+      var hs = hitoStatus(grp.jh);
+      card.appendChild(el('p', 'qa', 'Jira: ' + hs.done + ' de ' + hs.total + ' historias del hito en Listo' + (hs.run ? ', ' + hs.run + ' en curso' : '') + '.'));
       cards.appendChild(card);
     });
+
+    // Avance general según Jira
+    var allK = Object.keys(STORIES), nd = 0, nr = 0;
+    allK.forEach(function (k) { if (STORY_ST[k] === 'listo') nd++; else if (STORY_ST[k] === 'curso') nr++; });
+    var pg = document.getElementById('prog');
+    pg.textContent = '';
+    pg.appendChild(document.createTextNode('Avance según Jira: '));
+    pg.appendChild(el('b', '', nd + ' de ' + allK.length + ' historias en Listo'));
+    pg.appendChild(document.createTextNode(', ' + nr + ' en curso y ' + (allK.length - nd - nr) + ' por hacer.'));
 
     // Aviso de feriados saltados
     var notes = document.getElementById('notes');
@@ -516,6 +549,8 @@
       var chips = el('div', 'chips');
       gr.chips.forEach(function (c) { chips.appendChild(el('span', 'chip' + (c.t === 'prod' ? ' prod' : ''), c.l + ': ' + D(c.n))); });
       box.appendChild(chips);
+      var hsx = hitoStatus(gr.jh);
+      box.appendChild(el('p', 'jira', 'En Jira: ' + hsx.done + ' de ' + hsx.total + ' historias del hito H' + gr.jh + ' en Listo' + (hsx.run ? ', ' + hsx.run + ' en curso' : '') + '.'));
       var ul = el('ul');
       var seen = {};
       gr.rows.forEach(function (row) {
@@ -525,8 +560,17 @@
         var a = el('a', '', row.k);
         a.href = 'https://drimo.atlassian.net/browse/' + row.k; a.target = '_blank'; a.rel = 'noopener';
         li.appendChild(a);
-        li.appendChild(el('span', '', STORIES[row.k][1]));
-        if (STORY_ST[row.k]) li.appendChild(badge(STORY_ST[row.k]));
+        var ttl = el('span', 'ttl', STORIES[row.k][1]);
+        li.appendChild(ttl);
+        var meta = el('span', 'meta');
+        if (STORY_ST[row.k]) {
+          var bd = badge(STORY_ST[row.k]);
+          if (STORY_DONE[row.k]) bd.title = 'Listo en Jira el ' + STORY_DONE[row.k] + ' (hora de Chile)';
+          meta.appendChild(bd);
+        }
+        if (STORY_DONE[row.k]) meta.appendChild(el('span', 'tg', STORY_DONE[row.k].split(' ')[0]));
+        if (STORY_HITO[row.k] !== gr.jh) meta.appendChild(el('span', 'tg', 'sale en H' + STORY_HITO[row.k]));
+        if (meta.childNodes.length) li.appendChild(meta);
         ul.appendChild(li);
       });
       if (gr.id === 'E4') {
