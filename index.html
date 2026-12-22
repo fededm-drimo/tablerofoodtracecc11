@@ -272,6 +272,15 @@
   .report-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .report-actions { display: flex; justify-content: flex-end; gap: 10px; }
   @media (max-width: 600px) { .report-two { grid-template-columns: 1fr; } }
+  .tabs { display: flex; gap: 4px; margin: 38px 0 18px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 12px 20px; font-family: var(--font-head); font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+  .tab:hover { color: var(--fg); }
+  .tab[aria-selected="true"] { color: var(--brand-l); border-bottom-color: var(--brand-l); }
+  .tab:focus-visible { outline: 2px solid var(--brand-l); outline-offset: -2px; border-radius: 6px; }
+  .tabpanel[hidden] { display: none; }
+  .tabpanel:focus-visible { outline: 2px solid var(--brand-l); outline-offset: 4px; border-radius: 6px; }
+  @media (max-width: 480px) { .tab { padding: 12px 12px; font-size: 12px; letter-spacing: 0.08em; } }
   .divider { display: flex; align-items: center; gap: 14px; margin: 38px 0 4px; }
   .divider h2 { margin: 0; font-family: var(--font-head); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-l); white-space: nowrap; }
   .divider::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--line); }
@@ -312,7 +321,13 @@
   <section class="cards" id="cards" aria-label="Puesta en producción por hito"></section>
   <section class="kpis" id="kpis" aria-label="Avance del proyecto"></section>
   <p class="prog" id="prog"></p>
-  <div class="divider"><h2>Cronograma</h2></div>
+  <div class="tabs" role="tablist" aria-label="Secciones del cronograma" id="tabs">
+    <button type="button" class="tab" role="tab" id="tab-cronograma" aria-controls="panel-cronograma" aria-selected="true" data-tab="cronograma">Cronograma</button>
+    <button type="button" class="tab" role="tab" id="tab-historias" aria-controls="panel-historias" aria-selected="false" tabindex="-1" data-tab="historias">Historias</button>
+    <button type="button" class="tab" role="tab" id="tab-acuerdos" aria-controls="panel-acuerdos" aria-selected="false" tabindex="-1" data-tab="acuerdos">Acuerdos</button>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="panel-cronograma" aria-labelledby="tab-cronograma" tabindex="0">
   <div id="notes"></div>
 
   <div class="legend" aria-label="Leyenda">
@@ -340,12 +355,15 @@
   </div>
 
   <div class="scroll"><div class="gantt" id="gantt"></div></div>
+  </div>
 
-  <h2>Historias de cada entregable</h2>
+  <div class="tabpanel" role="tabpanel" id="panel-historias" aria-labelledby="tab-historias" tabindex="0" hidden>
   <section class="deliv" id="deliv"></section>
+  </div>
 
-  <h2 id="acuerdos-t">Acuerdos</h2>
-  <section class="acu" id="acuerdos" aria-labelledby="acuerdos-t"></section>
+  <div class="tabpanel" role="tabpanel" id="panel-acuerdos" aria-labelledby="tab-acuerdos" tabindex="0" hidden>
+  <section class="acu" id="acuerdos"></section>
+  </div>
 
   <div class="report-row" id="soporte">
     <button type="button" class="btn" id="report-open-btn">Reportar un problema</button>
@@ -353,7 +371,7 @@
   </div>
 
   <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras de las historias de conectividad salen de Jira: empiezan el día en que pasaron a En curso y terminan el día en que pasaron a Listo (con ✓); si siguen abiertas, la barra rayada llega hasta la fecha de esta actualización. En E2 las barras llegan hasta el UAT de conectividad. Las historias de borradores y aprobadores, que siguen en Por hacer, usan las fechas del plan técnico, sin días ya pasados. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 15:40 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 15:40</span>.</p>
+  <p class="upd">Última actualización: 22/12/2026 15:45 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 15:45</span>.</p>
 </main>
 
 <div class="modal" id="modal" hidden><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mtitle" id="mpanel"></div></div>
@@ -1142,6 +1160,37 @@
       ac.appendChild(b);
     });
   }
+
+  // Pestañas: Cronograma, Historias, Acuerdos
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs .tab'));
+    function select(name, focus, store) {
+      if (!tabs.some(function (t) { return t.getAttribute('data-tab') === name; })) name = 'cronograma';
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-tab') === name;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById('panel-' + t.getAttribute('data-tab')).hidden = !on;
+        if (on && focus) t.focus();
+      });
+      if (store) { try { history.replaceState(null, '', name === 'cronograma' ? location.pathname + location.search : '#' + name); } catch (e) {} }
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t.getAttribute('data-tab'), false, true); });
+      t.addEventListener('keydown', function (ev) {
+        var n = null;
+        if (ev.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (ev.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+        else if (ev.key === 'Home') n = 0;
+        else if (ev.key === 'End') n = tabs.length - 1;
+        if (n === null) return;
+        ev.preventDefault();
+        select(tabs[n].getAttribute('data-tab'), true, true);
+      });
+    });
+    var h = ''; try { h = (location.hash || '').replace('#', ''); } catch (e) {}
+    if (h) select(h, false, false);
+  })();
 
   render();
 })();
