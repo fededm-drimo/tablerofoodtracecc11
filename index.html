@@ -33,6 +33,7 @@
     --st-run: #cc9560;
     --st-done: #64a583;
     --st-late: #d98782;
+    --st-sem-y: #d9b95b;
     --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-head: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --cw: 24px;
@@ -64,6 +65,24 @@
   .card .big small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 6px; }
   .card .what { margin: 4px 0 10px; font-weight: 600; }
   .card .qa { color: var(--muted); font-size: 13px; margin: 0; }
+  .card .dates { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 10px 0 8px; }
+  .card .dts { min-width: 0; }
+  .card .dts small { display: block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .card .dts b { display: block; font-family: var(--font-head); font-size: 26px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .card .dts b span { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .card .dts.main b { color: var(--fg); }
+  .card .dts.sec b { font-size: 20px; color: var(--brand-l); }
+  .card .btn { margin-top: 12px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--brand-l); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .card .btn:hover { border-color: var(--brand-l); color: var(--fg); }
+  .card .btn:focus-visible { outline: 2px solid var(--brand-l); outline-offset: 2px; }
+  .kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .kpi { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .kpi .kl { font-weight: 600; }
+  .kpi b { color: var(--fg); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .kpi .dot { align-self: center; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+  .kpi.sem { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
+  .kpi.sem b { color: var(--c); }
+  .kpi.verde { --c: var(--st-done); } .kpi.amarillo { --c: var(--st-sem-y); } .kpi.rojo { --c: var(--st-late); }
   .bdg { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 8px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.01em;
     color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
   .bdg.pendiente { --c: var(--st-pend); } .bdg.curso { --c: var(--st-run); } .bdg.entregado, .bdg.listo { --c: var(--st-done); } .bdg.demorado { --c: var(--st-late); }
@@ -94,6 +113,12 @@
   .dy.we { opacity: 0.6; }
   .dy.hol, .dy.hol i { color: var(--warn); }
   .hitos { height: 58px; }
+  .sprints { height: 30px; }
+  .sprints .lab { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-l); font-weight: 700; }
+  .sp { position: absolute; top: 5px; height: 20px; box-sizing: border-box; border-radius: 10px; padding: 0 9px; font-size: 10.5px; font-weight: 700; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: color-mix(in srgb, var(--brand) 38%, transparent); border: 1px solid var(--brand-l); color: var(--fg); }
+  .sp-note { position: absolute; top: 7px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .sp.est { background: transparent; border-style: dashed; color: var(--muted); font-weight: 600; }
   .mk { position: absolute; width: 14px; height: 14px; margin-left: -7px; box-sizing: border-box; }
   .mk.prod { background: var(--ink); transform: rotate(45deg) scale(0.82); }
   .mk.qa { background: var(--surface); border: 2px solid var(--ink); border-radius: 3px; }
@@ -115,6 +140,9 @@
   .st .tt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .st .tt small { color: var(--muted); }
   .bar { position: absolute; top: 7px; height: 16px; border-radius: 4px; z-index: 2; margin-left: 2px; }
+  .bar.pend { opacity: 0.55; }
+  .bar.over { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.38) 0 4px, transparent 4px 8px); outline: 1px dashed var(--st-run); outline-offset: -1px; }
+  .bar.fin::after { content: '\2713'; display: block; text-align: center; font-size: 11px; line-height: 16px; font-weight: 800; color: rgba(0,0,0,0.65); }
   .bar.p3 { background: var(--p3); } .bar.p1 { background: var(--p1); } .bar.p2 { background: var(--p2); } .bar.all { background: var(--all); }
   .lines { position: absolute; top: 0; bottom: 0; left: var(--lw); width: calc(var(--cw) * var(--days)); pointer-events: none; z-index: 1; }
   .shade { position: absolute; top: 0; bottom: 0; width: var(--cw); }
@@ -153,6 +181,7 @@
     .st .lab .bdg { display: none; }
     .grp .lab .d { display: none; }
     .grp { height: 36px; }
+    .card .dts b { font-size: 22px; }
   }
 </style>
 
@@ -174,6 +203,7 @@
   </header>
 
   <section class="cards" id="cards" aria-label="Puesta en producción por hito"></section>
+  <section class="kpis" id="kpis" aria-label="Avance del proyecto"></section>
   <p class="prog" id="prog"></p>
   <div id="notes"></div>
 
@@ -186,6 +216,9 @@
     <span><i class="mk qa" style="position:relative;margin:0;width:12px;height:12px"></i>Entrega a QA</span>
     <span><i class="mk prod" style="position:relative;margin:0;width:12px;height:12px"></i>Puesta en producción</span>
     <span><i class="mk demo" style="position:relative;margin:0;width:12px;height:12px"></i>UAT / acta</span>
+    <span><i class="sw" style="background:var(--p3);opacity:.55"></i>Por hacer en Jira (barra tenue)</span>
+    <span><i class="sw" style="background:var(--st-run);background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.38) 0 3px,transparent 3px 6px)"></i>En curso, pasada de su fecha</span>
+    <span><i class="sw" style="background:var(--p3);color:#000;font-size:9px;line-height:10px;text-align:center">✓</i>Cerrada en Jira</span>
     <span><i class="sw we"></i>Fin de semana</span>
     <span><i class="sw ho"></i>Feriado</span>
   </div>
@@ -203,8 +236,8 @@
   <h2>Historias de cada entregable</h2>
   <section class="deliv" id="deliv"></section>
 
-  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras muestran los días de trabajo que marca el plan técnico para cada una; una historia que continúa en otra semana aparece de nuevo en el entregable donde sigue. Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 11:15 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:15</span>.</p>
+  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras siguen el plan técnico pero se ajustan a Jira: una historia en Listo termina el día en que se cerró, una en curso que pasó su fecha se extiende (con rayas) hasta la fecha de esta actualización, una que sigue en Por hacer no muestra días ya pasados, y ninguna empieza antes del inicio de su sprint. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real es el total de historias en Listo sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
+  <p class="upd">Última actualización: 22/12/2026 11:24 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:24</span>.</p>
 </main>
 
 <script>
@@ -263,7 +296,7 @@
         { k: 'FT1-10', segs: [[3, 3], [7, 8]], note: 'cola y sincronización' },
         { k: 'FT1-11', segs: [[9, 9]], note: 'respuesta 409 y registro' }
       ],
-      extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos y el armado sin señal en PC y en tablet en modo avión, con demo interna. La API de borradores también llega a QA en esta etapa y se ve en E3.' },
+      extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos y el armado sin señal en PC y en tablet en modo avión, con demo interna.' },
     { id: 'E2', jh: 2, name: 'Offline completo en producción', hito: 'H2', status: 'curso', span: [14, 18],
       marks: [{ d: 17, t: 'demo' }, { d: 18, t: 'prod' }],
       chips: [{ t: 'uat', n: 17, l: 'UAT de conectividad (pruebas en tablet de Aramark)' }, { t: 'prod', n: 18, l: 'Producción (H2)' }],
@@ -279,7 +312,7 @@
       marks: [{ d: 25, t: 'qa' }],
       chips: [{ t: 'qa', n: 25, l: 'QA (demo a Aramark)' }],
       rows: [
-        { k: 'FT1-13', segs: [[2, 2], [10, 10], [21, 22]], note: 'API en QA y luego doble guardado y aviso de versión' },
+        { k: 'FT1-13', segs: [[2, 2], [10, 10], [21, 22]], note: 'doble guardado y aviso de versión' },
         { k: 'FT1-14', segs: [[21, 21]] },
         { k: 'FT1-15', segs: [[22, 22]] },
         { k: 'FT1-16', segs: [[14, 14], [24, 25]], note: 'migración en QA y luego mantenedor con respaldos' },
@@ -306,6 +339,13 @@
   ];
 
   GROUPS.forEach(function (g) { g.status = hitoStatus(g.jh).st; });
+
+  // Sprints de Jira. Solo el Sprint 1 tiene fechas; los Sprints 2 y 3 no las tienen aún (se dibujan según el plan).
+  var SPRINTS = [
+    { n: 'Sprint 1 · Offline', short: 'Sprint 1 · Offline', start: '2026-12-11', end: '2026-12-25', keys: ['FT1-4', 'FT1-5', 'FT1-6', 'FT1-7', 'FT1-8', 'FT1-9', 'FT1-10', 'FT1-11', 'FT1-12'] },
+    { n: 'Sprint 2 · Borradores', short: 'S2', keys: ['FT1-13', 'FT1-14', 'FT1-15'] },
+    { n: 'Sprint 3 · Aprobadores', short: 'Sprint 3 · Aprobadores', keys: ['FT1-16', 'FT1-17', 'FT1-18', 'FT1-19', 'FT1-20', 'FT1-21', 'FT1-22', 'FT1-23'] }
+  ];
 
   var HITOS = [
     { d: 11, t: 'qa', l: 'QA' },
@@ -378,6 +418,50 @@
     function D(n) { var o = off(n); return 'día ' + o + ' (' + fmt(dt(o)) + ')'; }
     function T(s) { return s.replace(/\{(\d+)\}/g, function (m, n) { return D(+n); }); }
 
+    // Fecha del último estado de Jira (sale de la línea "Última actualización") y su día nominal.
+    var sm = /(\d+)\/(\d+)\/(\d+)/.exec((document.getElementById('jira') || {}).textContent || '');
+    var snapDate = sm ? new Date(+sm[3], +sm[2] - 1, +sm[1]) : new Date(2026, 11, 22);
+    function nomOf(date) {
+      var real = Math.round((date - kick) / 86400000), pp = 0;
+      for (var q = 0; q < WORK.length; q++) { if (WORK[q] <= real) pp = q; }
+      return Math.floor(pp / 5) * 7 + (pp % 5);
+    }
+    var SNAPN = nomOf(snapDate);
+    function doneN(k) {
+      var m = /(\d+)\/(\d+)/.exec(STORY_DONE[k] || '');
+      return m ? nomOf(new Date(snapDate.getFullYear(), +m[2] - 1, +m[1])) : SNAPN;
+    }
+    function sprintOf(k) { return SPRINTS.filter(function (x) { return x.keys.indexOf(k) >= 0; })[0]; }
+    SPRINTS.forEach(function (x) {
+      x.s0 = x.start ? nomOf(parse(x.start)) : null;
+      x.e0 = x.end ? nomOf(parse(x.end)) : null;
+    });
+    // Ajusta las barras de una historia a su estado en Jira y a las fechas de su sprint.
+    function adjust(k, segs) {
+      var st = STORY_ST[k] || 'pendiente', sp = sprintOf(k), s0 = sp ? sp.s0 : null, out = [];
+      if (st === 'listo') {
+        var dn = doneN(k);
+        segs.forEach(function (sg) {
+          var a = s0 != null ? Math.max(sg[0], s0) : sg[0], b = Math.min(sg[1], dn);
+          if (a <= b) out.push({ a: off(a), b: off(b), st: st });
+        });
+        if (!out.length) out.push({ a: off(dn), b: off(dn), st: st, fin: true });
+      } else if (st === 'curso') {
+        segs.forEach(function (sg) {
+          var a = s0 != null ? Math.max(sg[0], s0) : sg[0];
+          out.push({ a: off(a), b: off(Math.max(a, sg[1])), st: st });
+        });
+        var last = out[out.length - 1], snapR = off(SNAPN);
+        if (last.b < snapR) out.push({ a: WORK[WORK.indexOf(last.b) + 1], b: snapR, st: st, over: true });
+      } else {
+        segs.forEach(function (sg) {
+          if (sg[1] >= SNAPN) out.push({ a: off(Math.max(sg[0], SNAPN)), b: off(sg[1]), st: st });
+        });
+      }
+      return out;
+    }
+    GROUPS.forEach(function (gr) { gr.rows.forEach(function (row) { if (row.k) row.adj = adjust(row.k, row.segs); }); });
+
     var g = document.getElementById('gantt');
     g.textContent = '';
     g.style.setProperty('--days', DAYS);
@@ -386,25 +470,58 @@
     var cards = document.getElementById('cards');
     cards.textContent = '';
     [
-      { tag: 'H1 · Mejora de conexión', n: 14, g: 'E1', what: 'Reintentos, aviso sin conexión y sesión de 12 h', qa: T('QA: {11}, antes de la puesta en producción') },
-      { tag: 'H2 · Operación sin señal', n: 18, g: 'E2', what: 'Armado y recepción sin señal, Revisión y Envío/cierre resilientes', qa: T('UAT de conectividad: {17}, con pruebas en la tablet de Aramark') },
-      { tag: 'H3 · P1 y P2', n: 31, g: 'E4', what: 'Borradores con doble guardado y aprobadores de respaldo', qa: T('QA con demo a Aramark: {25}. UAT de borradores y aprobadores: {30}') }
-    ].forEach(function (c) {
+      { tag: 'H1 · Mejora de conexión', g: 'E1', what: 'Reintentos, aviso sin conexión y sesión de 12 h', dates: [{ l: 'QA', n: 11 }, { l: 'Producción', n: 14 }] },
+      { tag: 'H2 · Operación sin señal', g: 'E2', what: 'Armado y recepción sin señal, Revisión y Envío/cierre resilientes', dates: [{ l: 'UAT de conectividad', n: 17 }, { l: 'Producción', n: 18 }] },
+      { tag: 'H3 · P1 y P2', g: 'E4', what: 'Borradores con doble guardado y aprobadores de respaldo', dates: [{ l: 'QA y demo', n: 25 }, { l: 'UAT', n: 30 }, { l: 'Producción', n: 31 }] }
+    ].sort(function (x, y) { return x.dates[0].n - y.dates[0].n; }).forEach(function (c) {
       var grp = GROUPS.filter(function (x) { return x.id === c.g; })[0];
       var card = el('div', 'card');
       var top = el('div', 'top');
       top.appendChild(el('div', 'tag', c.tag));
       top.appendChild(badge(grp.status));
       card.appendChild(top);
-      var big = el('div', 'big', 'Día ' + off(c.n));
-      big.appendChild(el('small', '', fmt(dt(off(c.n)))));
-      card.appendChild(big);
+      var ds = el('div', 'dates');
+      c.dates.forEach(function (x, i) {
+        var d0 = dt(off(x.n)), box = el('div', 'dts ' + (i === 0 ? 'main' : 'sec'));
+        box.appendChild(el('small', '', x.l));
+        var bb = el('b', '');
+        bb.appendChild(el('span', '', WD[d0.getDay()] + ' '));
+        bb.appendChild(document.createTextNode(d0.getDate() + ' ' + MON[d0.getMonth()]));
+        box.appendChild(bb);
+        ds.appendChild(box);
+      });
+      card.appendChild(ds);
       card.appendChild(el('p', 'what', c.what));
-      card.appendChild(el('p', 'qa', c.qa));
       var hs = hitoStatus(grp.jh);
       card.appendChild(el('p', 'qa', 'Jira: ' + hs.done + ' de ' + hs.total + ' historias del hito en Listo' + (hs.run ? ', ' + hs.run + ' en curso' : '') + '.'));
+      var btn = el('button', 'btn', 'Ver detalle');
+      btn.type = 'button';
+      card.appendChild(btn);
       cards.appendChild(card);
     });
+
+    // Avance real vs. esperado del proyecto
+    var allS = Object.keys(STORIES), listas = allS.filter(function (k) { return STORY_ST[k] === 'listo'; }).length;
+    var real = listas / allS.length * 100;
+    var elapsed = WORK.filter(function (w) { return w <= Math.round((snapDate - kick) / 86400000); }).length;
+    var esperado = Math.min(elapsed, WORK.length) / WORK.length * 100;
+    var gap = esperado - real, sem = gap <= 10 ? 'verde' : (gap <= 30 ? 'amarillo' : 'rojo');
+    var kp = document.getElementById('kpis');
+    kp.textContent = '';
+    function kpi(cls, lab, val, sub) {
+      var x = el('div', 'kpi ' + cls);
+      if (cls.indexOf('sem') >= 0) x.appendChild(el('i', 'dot'));
+      x.appendChild(el('span', 'kl', lab));
+      x.appendChild(el('b', '', val));
+      x.appendChild(el('span', 'ks', sub));
+      kp.appendChild(x);
+      return x;
+    }
+    kpi('', 'Avance real del proyecto', Math.round(real) + '%', listas + ' de ' + allS.length + ' historias en Listo');
+    kpi('', 'Avance esperado del proyecto', Math.round(esperado) + '%', Math.min(elapsed, WORK.length) + ' de ' + WORK.length + ' días hábiles transcurridos');
+    var semBox = kpi('sem ' + sem, 'Semáforo', sem === 'verde' ? 'En ritmo' : (sem === 'amarillo' ? 'Atención' : 'Crítico'),
+      gap <= 0 ? 'por encima de lo esperado' : Math.round(gap) + ' puntos por debajo de lo esperado');
+    semBox.title = 'Verde: avance real igual, mayor o hasta 10 puntos menor que el esperado. Amarillo: entre 10 y 30 puntos menor. Rojo: más de 30 puntos menor.';
 
     // Avance general según Jira
     var allK = Object.keys(STORIES), nd = 0, nr = 0;
@@ -467,6 +584,21 @@
     });
     g.appendChild(rh.row);
 
+    // Sprints de Jira
+    var rs = trackRow('sprints', el('span', '', 'Sprints'));
+    SPRINTS.forEach(function (x) {
+      if (x.s0 == null) return;
+      var a0 = off(x.s0), b0 = off(x.e0);
+      var sp = el('div', 'sp', x.short);
+      sp.style.left = left(a0); sp.style.width = 'calc(var(--cw) * ' + (b0 - a0 + 1) + ' - 4px)';
+      sp.style.marginLeft = '2px';
+      sp.title = x.n + ' · ' + fmt(dt(a0)) + ' al ' + fmt(dt(b0)) + ' (Jira: 11 al 25 de diciembre)';
+      rs.trk.appendChild(sp);
+    });
+    var nf = el('span', 'sp-note', 'Sprint 2 (Borradores) y Sprint 3 (Aprobadores): sin fechas en Jira');
+    nf.style.left = left(off(18)); rs.trk.appendChild(nf);
+    g.appendChild(rs.row);
+
     GROUPS.forEach(function (gr) {
       var lab = el('div');
       lab.style.minWidth = '0'; lab.style.maxWidth = '100%';
@@ -506,12 +638,12 @@
           r2.lab.appendChild(el('span', 'tt', row.label));
         }
         var cls = info ? info[2] : 'all';
-        row.segs.forEach(function (s) {
-          var a0 = off(s[0]), b0 = off(s[1]);
-          var b = el('div', 'bar ' + cls);
-          b.style.left = left(a0);
-          b.style.width = 'calc(var(--cw) * ' + (b0 - a0 + 1) + ' - 4px)';
-          b.title = fmt(dt(a0)) + (b0 !== a0 ? ' al ' + fmt(dt(b0)) : '');
+        (row.adj || row.segs.map(function (sg) { return { a: off(sg[0]), b: off(sg[1]) }; })).forEach(function (sg) {
+          var b = el('div', 'bar ' + cls + (sg.st === 'pendiente' ? ' pend' : '') + (sg.over ? ' over' : '') + (sg.fin ? ' fin' : ''));
+          b.style.left = left(sg.a);
+          b.style.width = 'calc(var(--cw) * ' + (sg.b - sg.a + 1) + ' - 4px)';
+          var f = fmt(dt(sg.a)) + (sg.b !== sg.a ? ' al ' + fmt(dt(sg.b)) : '');
+          b.title = sg.over ? 'En curso en Jira, pasada de su fecha planificada: ' + f : (sg.fin ? 'Cerrada en Jira (Listo) el ' + f : f);
           r2.trk.appendChild(b);
         });
         g.appendChild(r2.row);
