@@ -237,6 +237,32 @@
   .dv li .meta { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .dv li .tg { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
   .dv p.jira { margin: 0 0 10px; font-size: 12.5px; color: var(--fg); }
+  .report-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+  .report-dialog { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); overflow: hidden; }
+  .report-dialog[open] { display: flex; flex-direction: column; }
+  .report-dialog::backdrop { background: rgba(10, 8, 24, 0.78); }
+  .report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 8px; }
+  .report-head h2 { margin: 0; font-size: 19px; }
+  .report-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--group); color: var(--fg); font-size: 16px; cursor: pointer; }
+  .report-x:hover { border-color: var(--brand-l); }
+  .report-x:focus-visible, .report-dialog input:focus-visible, .report-dialog select:focus-visible, .report-dialog textarea:focus-visible { outline: 2px solid var(--brand-l); outline-offset: 2px; }
+  .report-scroll { overflow-y: auto; padding: 0 20px 20px; }
+  .report-intro { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  .report-toast { margin: 0 20px 10px; padding: 9px 12px; border-radius: 8px; font-size: 13px; border: 1px solid var(--line); }
+  .report-toast[hidden] { display: none; }
+  .report-toast.ok { border-color: color-mix(in srgb, var(--st-done) 60%, var(--line)); background: color-mix(in srgb, var(--st-done) 14%, var(--surface)); }
+  .report-toast.err { border-color: color-mix(in srgb, var(--st-late) 60%, var(--line)); background: color-mix(in srgb, var(--st-late) 14%, var(--surface)); }
+  .report-toast.info { background: var(--group); }
+  .report-form { display: flex; flex-direction: column; gap: 14px; }
+  .report-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .report-field label { font-size: 12.5px; font-weight: 700; }
+  .report-field small { font-size: 11.5px; color: var(--muted); }
+  .report-field input, .report-field select, .report-field textarea { font: inherit; font-size: 13.5px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; box-sizing: border-box; }
+  .report-field textarea { min-height: 96px; resize: vertical; }
+  .report-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .report-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .report-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  @media (max-width: 600px) { .report-two { grid-template-columns: 1fr; } }
   .divider { display: flex; align-items: center; gap: 14px; margin: 38px 0 4px; }
   .divider h2 { margin: 0; font-family: var(--font-head); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-l); white-space: nowrap; }
   .divider::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--line); }
@@ -309,8 +335,13 @@
   <h2>Historias de cada entregable</h2>
   <section class="deliv" id="deliv"></section>
 
+  <div class="report-row" id="soporte">
+    <button type="button" class="btn" id="report-open-btn">Reportar un problema</button>
+    <span class="mp">Si algo no funciona como esperabas, cargalo acá y le llega al equipo de Drimo.</span>
+  </div>
+
   <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras de las historias de conectividad salen de Jira: empiezan el día en que pasaron a En curso y terminan el día en que pasaron a Listo (con ✓); si siguen abiertas, la barra rayada llega hasta la fecha de esta actualización. En E2 las barras llegan hasta el UAT de conectividad. Las historias de borradores y aprobadores, que siguen en Por hacer, usan las fechas del plan técnico, sin días ya pasados. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 12:29 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 12:29</span>.</p>
+  <p class="upd">Última actualización: 22/12/2026 12:36 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 12:36</span>.</p>
 </main>
 
 <div class="modal" id="modal" hidden><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mtitle" id="mpanel"></div></div>
@@ -1071,6 +1102,83 @@
   }
 
   render();
+})();
+</script>
+
+<dialog id="report-dialog" class="report-dialog" aria-labelledby="report-title">
+  <div class="report-head">
+    <h2 id="report-title">Reportar un problema</h2>
+    <button type="button" class="report-x" id="report-close-btn" aria-label="Cerrar">&#10005;</button>
+  </div>
+  <p id="report-toast" class="report-toast" role="status" aria-live="polite" hidden></p>
+  <div class="report-scroll">
+    <p class="report-intro">Tu reporte se carga como ticket en Jira (proyecto FT1), con [FORM] al inicio del título, y le llega un aviso por mail al equipo de Drimo. Si el problema es de una historia ya entregada, indicá su código y el criterio de aceptación que no se cumple, así sugerimos si es un error o un cambio de alcance. La clasificación final la confirma el equipo de Drimo.</p>
+    <form id="report-form" class="report-form" novalidate>
+      <div class="report-two">
+        <div class="report-field"><label for="rep-nombre">Tu nombre</label><input id="rep-nombre" name="nombre" type="text" maxlength="120" autocomplete="name" required></div>
+        <div class="report-field"><label for="rep-email">Tu mail</label><input id="rep-email" name="email" type="email" maxlength="160" autocomplete="email" required></div>
+      </div>
+      <div class="report-field"><label for="rep-entrega">Entrega afectada</label>
+        <select id="rep-entrega" name="entrega">
+          <option value="H1">H1 · Mejora de conexión</option>
+          <option value="H2">H2 · Operación sin señal</option>
+          <option value="H3">H3 · Borradores y aprobadores</option>
+          <option value="otro">Otro / no estoy seguro</option>
+        </select></div>
+      <div class="report-field"><label for="rep-titulo">Título breve</label><input id="rep-titulo" name="titulo" type="text" maxlength="160" required></div>
+      <div class="report-field"><label for="rep-descripcion">Descripción detallada</label><textarea id="rep-descripcion" name="descripcion" maxlength="6000" required></textarea><small>Contanos qué estabas haciendo, qué esperabas y qué pasó.</small></div>
+      <div class="report-field"><label for="rep-historia">Código de la historia de usuario que no se cumple (si lo sabés)</label><input id="rep-historia" name="historia" type="text" maxlength="20" list="rep-historias" placeholder="FT1-8"><datalist id="rep-historias"></datalist><small>Dejalo vacío si no corresponde a ninguna historia puntual ya entregada.</small></div>
+      <div class="report-field"><label for="rep-criterio">¿Qué criterio de aceptación de esa historia no se está cumpliendo?</label><textarea id="rep-criterio" name="criterio" maxlength="3000"></textarea><small>Verificamos el código contra Jira para sugerir si es un error o un cambio de alcance.</small></div>
+      <div class="report-field"><label for="rep-file">Adjuntar una captura (opcional, hasta 3 MB)</label><input id="rep-file" name="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></div>
+      <div class="report-hp" aria-hidden="true"><label>Empresa<input name="empresa" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="report-actions"><button type="button" class="btn ghost" id="report-cancel-btn">Cancelar</button><button type="submit" class="btn report-submit">Enviar reporte</button></div>
+    </form>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var dialog = document.getElementById('report-dialog'), openBtn = document.getElementById('report-open-btn');
+  if (!dialog || !openBtn) return;
+  var form = document.getElementById('report-form'), toast = document.getElementById('report-toast');
+  var fileInput = document.getElementById('rep-file'), sel = document.getElementById('rep-entrega');
+  var MAX = 3 * 1024 * 1024, ENDPOINT = '/api/report-bug', opener = null;
+  var dl = document.getElementById('rep-historias');
+  for (var n = 4; n <= 23; n++) { var o = document.createElement('option'); o.value = 'FT1-' + n; dl.appendChild(o); }
+
+  function setToast(kind, text) { toast.hidden = !text; toast.className = 'report-toast' + (kind ? ' ' + kind : ''); toast.textContent = text || ''; }
+  function toB64(file) { return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = ko; r.readAsDataURL(file); }); }
+
+  openBtn.addEventListener('click', function () { opener = openBtn; setToast('', ''); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); });
+  function close() { if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); if (opener && opener.focus) opener.focus(); }
+  document.getElementById('report-close-btn').addEventListener('click', close);
+  document.getElementById('report-cancel-btn').addEventListener('click', close);
+  dialog.addEventListener('mousedown', function (e) { if (e.target === dialog) close(); });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (form.empresa.value) return; // honeypot
+    var nombre = form.nombre.value.trim(), email = form.email.value.trim(), titulo = form.titulo.value.trim(), desc = form.descripcion.value.trim();
+    if (!nombre || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !titulo || !desc) { setToast('err', 'Completá tu nombre, un mail válido, el título y la descripción.'); return; }
+    var file = fileInput.files && fileInput.files[0];
+    if (file && file.size > MAX) { setToast('err', 'La captura pesa más de 3 MB. Probá con una más liviana o sin adjunto.'); return; }
+    var btn = form.querySelector('.report-submit'); btn.disabled = true; setToast('info', 'Enviando…');
+    var payload = { nombre: nombre, email: email, entregaKey: sel.value, entregaNombre: sel.options[sel.selectedIndex].textContent, titulo: titulo, descripcion: desc,
+      historiaCodigo: form.historia.value.trim().toUpperCase(), criterioNoCumplido: form.criterio.value.trim() };
+    (file ? toB64(file) : Promise.resolve(null)).then(function (b64) {
+      if (file) payload.adjunto = { nombre: file.name, tipo: file.type, base64: b64 };
+      return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    }).then(function (res) { if (!res.ok) throw new Error('estado'); return res.json(); }).then(function (data) {
+      btn.disabled = false;
+      var txt = data && data.clasificacion === 'posible-bug' ? ' (sugerencia: posible error)' : (data && data.clasificacion === 'en-desarrollo' ? ' (esa historia todavía está en desarrollo)' : (data && data.clasificacion ? ' (sugerencia: cambio de alcance)' : ''));
+      if (data && data.issueKey) setToast('ok', '¡Listo! Se cargó como ' + data.issueKey + txt + (data.emailSent ? ' y le avisamos al equipo de Drimo.' : '.'));
+      else setToast('ok', '¡Listo! Le avisamos al equipo de Drimo por mail; el ticket en Jira lo cargan ellos a mano.');
+      form.reset();
+    }).catch(function () {
+      btn.disabled = false;
+      setToast('err', 'No pudimos enviarlo automáticamente desde acá. Escribinos directo a tu contacto en Drimo con estos mismos datos, por favor.');
+    });
+  });
 })();
 </script>
 
