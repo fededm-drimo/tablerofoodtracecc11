@@ -288,8 +288,8 @@
   <h2>Historias de cada entregable</h2>
   <section class="deliv" id="deliv"></section>
 
-  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras de las historias de conectividad salen de Jira: empiezan el día en que pasaron a En curso y terminan el día en que pasaron a Listo (con ✓); si siguen abiertas, la barra rayada llega hasta la fecha de esta actualización. En E2, una continuación tenue las estira hasta el UAT de conectividad. Las historias de borradores y aprobadores, que siguen en Por hacer, usan las fechas del plan técnico, sin días ya pasados. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 11:42 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:42</span>.</p>
+  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras de las historias de conectividad salen de Jira: empiezan el día en que pasaron a En curso y terminan el día en que pasaron a Listo (con ✓); si siguen abiertas, la barra rayada llega hasta la fecha de esta actualización. En E2 las barras llegan hasta el UAT de conectividad. Las historias de borradores y aprobadores, que siguen en Por hacer, usan las fechas del plan técnico, sin días ya pasados. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
+  <p class="upd">Última actualización: 22/12/2026 11:43 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:43</span>.</p>
 </main>
 
 <div class="modal" id="modal" hidden><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mtitle" id="mpanel"></div></div>
@@ -533,11 +533,10 @@
     GROUPS.forEach(function (gr) { gr.rows.forEach(function (row) {
       if (!row.k) return;
       row.adj = adjust(row.k, row.segs);
-      // Las historias del grupo se estiran hasta su fecha de UAT (continuación tenue después de lo que dice Jira).
+      // Las historias del grupo se estiran hasta su fecha de UAT (una sola barra, hasta el final).
       if (gr.extendTo != null) {
-        var lastB = row.adj[row.adj.length - 1].b, endR = off(gr.extendTo), ix = WORK.indexOf(lastB);
-        if (ix >= 0 && lastB < endR) row.adj.push({ a: WORK[ix + 1], b: endR, st: row.adj[row.adj.length - 1].st, ext: true,
-          tip: 'Planificada hasta el UAT de conectividad (' + fmt(dt(endR)) + ')' });
+        var lastSg = row.adj[row.adj.length - 1], endR = off(gr.extendTo);
+        if (lastSg.b < endR) { lastSg.b = endR; lastSg.tip = (lastSg.tip ? lastSg.tip + ' · ' : '') + 'barra hasta el UAT de conectividad (' + fmt(dt(endR)) + ')'; }
       }
     }); });
 
