@@ -305,7 +305,7 @@
   <section class="deliv" id="deliv"></section>
 
   <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras de las historias de conectividad salen de Jira: empiezan el día en que pasaron a En curso y terminan el día en que pasaron a Listo (con ✓); si siguen abiertas, la barra rayada llega hasta la fecha de esta actualización. En E2 las barras llegan hasta el UAT de conectividad. Las historias de borradores y aprobadores, que siguen en Por hacer, usan las fechas del plan técnico, sin días ya pasados. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 12:00 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 12:00</span>.</p>
+  <p class="upd">Última actualización: 22/12/2026 12:04 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 12:04</span>.</p>
 </main>
 
 <div class="modal" id="modal" hidden><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mtitle" id="mpanel"></div></div>
@@ -711,6 +711,28 @@
       }
       mpanel.appendChild(dr);
 
+      // Historias (acordeón)
+      mpanel.appendChild(el('h4', '', 'Historias de usuario (' + keys.length + ')'));
+      var acc = el('div', 'macc');
+      keys.forEach(function (k) {
+        var info = STORIES[k], det = el('details'), sum = el('summary');
+        var kk = el('span', 'sk ' + info[2], k); sum.appendChild(kk);
+        sum.appendChild(el('span', 'stt', info[1]));
+        var sb = el('span', 'sb');
+        sb.appendChild(badge(STORY_ST[k] || 'pendiente'));
+        if (STORY_START[k]) sb.appendChild(el('span', '', STORY_START[k].split(' ')[0] + ' \u2192 ' + (STORY_DONE[k] && STORY_ST[k] === 'listo' ? STORY_DONE[k].split(' ')[0] : 'hoy')));
+        else if (STORY_DONE[k]) sb.appendChild(el('span', '', STORY_DONE[k].split(' ')[0]));
+        sum.appendChild(sb);
+        det.appendChild(sum);
+        var body = el('div', 'body');
+        md(body, STORY_DESC[k] || 'Sin descripción en Jira.');
+        var jl = el('a', 'jl', 'Abrir ' + k + ' en Jira \u2197'); jl.href = JIRA_URL + k; jl.target = '_blank'; jl.rel = 'noopener';
+        body.appendChild(jl);
+        det.appendChild(body);
+        acc.appendChild(det);
+      });
+      mpanel.appendChild(acc);
+
       // Recorrido por el ambiente QA (video + capturas)
       var qa = QA[jh];
       if (qa) {
@@ -783,27 +805,6 @@
         mpanel.appendChild(ul);
       }
 
-      // Historias (acordeón)
-      mpanel.appendChild(el('h4', '', 'Historias de usuario (' + keys.length + ')'));
-      var acc = el('div', 'macc');
-      keys.forEach(function (k) {
-        var info = STORIES[k], det = el('details'), sum = el('summary');
-        var kk = el('span', 'sk ' + info[2], k); sum.appendChild(kk);
-        sum.appendChild(el('span', 'stt', info[1]));
-        var sb = el('span', 'sb');
-        sb.appendChild(badge(STORY_ST[k] || 'pendiente'));
-        if (STORY_START[k]) sb.appendChild(el('span', '', STORY_START[k].split(' ')[0] + ' \u2192 ' + (STORY_DONE[k] && STORY_ST[k] === 'listo' ? STORY_DONE[k].split(' ')[0] : 'hoy')));
-        else if (STORY_DONE[k]) sb.appendChild(el('span', '', STORY_DONE[k].split(' ')[0]));
-        sum.appendChild(sb);
-        det.appendChild(sum);
-        var body = el('div', 'body');
-        md(body, STORY_DESC[k] || 'Sin descripción en Jira.');
-        var jl = el('a', 'jl', 'Abrir ' + k + ' en Jira \u2197'); jl.href = JIRA_URL + k; jl.target = '_blank'; jl.rel = 'noopener';
-        body.appendChild(jl);
-        det.appendChild(body);
-        acc.appendChild(det);
-      });
-      mpanel.appendChild(acc);
 
       var ft = el('div', 'mfoot');
       var bl = el('a', '', 'Ver el tablero en Jira \u2197'); bl.href = BOARD_URL; bl.target = '_blank'; bl.rel = 'noopener';
