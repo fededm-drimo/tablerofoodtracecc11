@@ -72,9 +72,60 @@
   .card .dts b span { font-size: 13px; font-weight: 600; color: var(--muted); }
   .card .dts.main b { color: var(--fg); }
   .card .dts.sec b { font-size: 20px; color: var(--brand-l); }
-  .card .btn { margin-top: 12px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--brand-l); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
-  .card .btn:hover { border-color: var(--brand-l); color: var(--fg); }
-  .card .btn:focus-visible { outline: 2px solid var(--brand-l); outline-offset: 2px; }
+  .card { display: flex; flex-direction: column; }
+  .card .cta { margin-top: auto; padding-top: 16px; text-align: center; }
+  .btn { font: inherit; font-size: 13.5px; font-weight: 700; color: #fff; background: var(--brand); border: 1px solid var(--brand-l); border-radius: 999px; padding: 9px 28px; cursor: pointer; box-shadow: 0 2px 10px rgba(93, 79, 184, 0.35); transition: background 0.15s, transform 0.15s; }
+  .btn:hover { background: #6e60cf; transform: translateY(-1px); }
+  .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .btn.ghost { background: transparent; box-shadow: none; color: var(--brand-l); border-color: var(--line); font-size: 12.5px; padding: 6px 16px; }
+  .btn.ghost:hover { background: var(--group); transform: none; color: var(--fg); }
+  .btn[disabled] { background: transparent; color: var(--muted); border-color: var(--line); box-shadow: none; opacity: 0.6; cursor: not-allowed; transform: none; }
+  .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; background: rgba(10, 8, 24, 0.78); }
+  .modal[hidden] { display: none; }
+  .mpanel { position: relative; width: 100%; max-width: 860px; margin: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; border-top: 3px solid var(--brand); padding: 22px 24px 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+  .mclose { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--group); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; }
+  .mclose:hover { border-color: var(--brand-l); }
+  .mclose:focus-visible { outline: 2px solid var(--brand-l); outline-offset: 2px; }
+  .mpanel .mtag { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 40px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-l); font-weight: 700; }
+  .mpanel h2 { margin: 6px 0 8px; padding-right: 40px; font-size: 21px; }
+  .mpanel .mdesc { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+  .mpanel h4 { margin: 20px 0 8px; font-family: var(--font-head); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-l); }
+  .mdates { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .mdate { background: var(--group); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; min-width: 0; }
+  .mdate small { display: block; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .mdate b { display: block; font-size: 17px; font-family: var(--font-head); font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .mdate em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); }
+  .pbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--line); margin: 6px 0 6px; }
+  .pbar i { display: block; height: 100%; }
+  .pbar .l { background: var(--st-done); } .pbar .c { background: var(--st-run); }
+  .mp { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .mrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .mlist { margin: 0; padding-left: 18px; font-size: 13px; color: var(--fg); }
+  .mlist li { margin-bottom: 4px; }
+  .mlist li small { color: var(--muted); }
+  .macc { display: flex; flex-direction: column; gap: 6px; }
+  .macc details { border: 1px solid var(--line); border-radius: 10px; background: var(--group); }
+  .macc details[open] { border-color: color-mix(in srgb, var(--brand-l) 45%, var(--line)); }
+  .macc summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 9px 12px; cursor: pointer; min-width: 0; }
+  .macc summary::-webkit-details-marker { display: none; }
+  .macc summary::before { content: '\25B8'; color: var(--brand-l); font-size: 12px; transition: transform 0.15s; flex: 0 0 auto; }
+  .macc details[open] > summary::before { transform: rotate(90deg); }
+  .macc summary:focus-visible { outline: 2px solid var(--brand-l); outline-offset: -2px; border-radius: 10px; }
+  .macc .sk { flex: 0 0 auto; font-weight: 700; font-size: 11.5px; padding: 1px 6px; border-radius: 4px; color: #fff; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .macc .sk.p3 { background: var(--p3); } .macc .sk.p1 { background: var(--p1); color: #161329; } .macc .sk.p2 { background: var(--p2); color: #161329; }
+  .macc .stt { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 600; }
+  .macc .sb { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .macc .sb .bdg { font-size: 9.5px; padding: 2px 6px; }
+  .macc .body { padding: 2px 14px 12px 28px; font-size: 13px; }
+  .macc .body p { margin: 8px 0; }
+  .macc .body h5 { margin: 12px 0 4px; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-l); }
+  .macc .body ul { margin: 0; padding-left: 18px; }
+  .macc .body li { margin-bottom: 4px; }
+  .macc .body code { font-size: 12px; background: rgba(255, 255, 255, 0.07); border-radius: 4px; padding: 0 4px; }
+  .macc .body .jl { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--brand-l); }
+  .mfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; }
+  .mfoot a { color: var(--brand-l); font-weight: 600; }
+  body.mopen { overflow: hidden; }
   .kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .kpi { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--surface) 70%, transparent); }
   .kpi .kl { font-weight: 600; }
@@ -236,9 +287,11 @@
   <h2>Historias de cada entregable</h2>
   <section class="deliv" id="deliv"></section>
 
-  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras siguen el plan técnico pero se ajustan a Jira: una historia en Listo termina el día en que se cerró, una en curso que pasó su fecha se extiende (con rayas) hasta la fecha de esta actualización, una que sigue en Por hacer no muestra días ya pasados, y ninguna empieza antes del inicio de su sprint. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real es el total de historias en Listo sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 11:24 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:24</span>.</p>
+  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras siguen el plan técnico pero se ajustan a Jira: una historia en Listo termina el día en que se cerró, una en curso que pasó su fecha se extiende (con rayas) hasta la fecha de esta actualización, una que sigue en Por hacer no muestra días ya pasados, y ninguna empieza antes del inicio de su sprint. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
+  <p class="upd">Última actualización: 22/12/2026 11:33 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:33</span>.</p>
 </main>
+
+<div class="modal" id="modal" hidden><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mtitle" id="mpanel"></div></div>
 
 <script>
 (function () {
@@ -346,6 +399,14 @@
     { n: 'Sprint 2 · Borradores', short: 'S2', keys: ['FT1-13', 'FT1-14', 'FT1-15'] },
     { n: 'Sprint 3 · Aprobadores', short: 'Sprint 3 · Aprobadores', keys: ['FT1-16', 'FT1-17', 'FT1-18', 'FT1-19', 'FT1-20', 'FT1-21', 'FT1-22', 'FT1-23'] }
   ];
+
+  // Descripción de cada historia en Jira (texto original), para leerla desde el detalle de cada entrega.
+  var STORY_DESC = {"FT1-4": "**Como** usuario de Producción o Bodega, **quiero** que FoodTrace reintente solo y me avise cuando se corta la conexión, **para** no ver errores ni perder lo que estoy haciendo por una caída breve.\n\n**Criterios de aceptación**\n\n* Un corte de 30 s mientras carga una OP no muestra error: la app reintenta y la carga termina al volver la red.\n* Los reintentos aplican solo a errores de red, timeout (15 s) y 5xx, con esperas de 1, 2 y 4 s, hasta 3 veces.\n* Un error de red no borra la cookie ni redirige a `/login`. Solo un 401 real cierra la sesión.\n* El aviso \"Sin conexión. Lo que registres queda guardado en esta tablet.\" aparece en menos de 5 s tras perder la red y desaparece al recuperarla.\n* Las 4 pantallas de la OP (Revisión, Armado, Recepción, Envío/cierre) nunca quedan en blanco.", "FT1-5": "**Como** usuario en faena, **quiero** que mi sesión dure todo el turno, **para** no tener que volver a iniciar sesión donde no hay señal.\n\n**Criterios de aceptación**\n\n* El token dura 12 h, configurable (`Auth:TokenLifetimeHours`), y la sesión sigue válida a las 11 h.\n* No existe inicio de sesión sin conexión, ni cambio de usuario sin señal.\n* Si la sesión vence con envíos pendientes, la cola se conserva. Al iniciar sesión el mismo usuario, los envíos salen.\n* La MFA se hace en MyAccess al iniciar con señal y no se vuelve a pedir sin conexión.", "FT1-6": "**Como** usuario de tablet, **quiero** instalar FoodTrace y abrirla aunque no haya señal, **para** poder entrar a trabajar en la bodega de tránsito.\n\n**Criterios de aceptación**\n\n* FoodTrace se instala desde Chrome en la tablet de Aramark, con ícono y colores de Aramark.\n* Con la OP abierta previamente con señal, en modo avión y tras recargar, la app abre y muestra la OP desde la tablet (escenario crítico 1).\n* Los datos de las OP se guardan en la tablet (IndexedDB) y se pide almacenamiento persistente al navegador.\n* Abrir una OP que nunca se abrió con señal muestra \"Esta OP necesita señal para abrirse\".\n* Una versión nueva de la app no se activa mientras haya envíos pendientes. Se ofrece \"Hay una nueva versión, toca para actualizar\" cuando la cola está vacía (escenario 11).\n\n**Dependencia de Aramark:** tablet Android con Chrome actualizado que permita instalar la PWA.", "FT1-7": "**Como** ayudante de Bodega, **quiero** registrar cantidades, lotes y vencimientos sin señal, **para** armar las canastas en la bodega de tránsito sin depender de la red.\n\n**Criterios de aceptación**\n\n* Sin señal puedo registrar y editar cantidades, lotes y vencimientos (incluidos multilote y cantidades por sitio/comedor), y guardar el avance.\n* Armar y enviar la etapa completa sin señal deja el envío en cola. Al volver la señal se envía sin duplicados (escenario crítico 2).\n* Si el armado supera el umbral de desviación, la aprobación se genera en el servidor al sincronizar y la tablet lo muestra (escenario crítico 5).\n* Sin señal se ve el stock de FsMax como \"Stock al hh:mm\", sin recalcular.\n* Si el servidor rechaza la operación (por ejemplo por stock), se muestra el motivo y no se reintenta. El usuario corrige con señal (escenario 12).", "FT1-8": "**Como** usuario de Producción, **quiero** registrar la recepción y sus incidencias sin señal, **para** recibir las canastas aunque la zona no tenga cobertura.\n\n**Criterios de aceptación**\n\n* Sin señal puedo registrar cantidades, lotes, vencimientos e incidencias de la recepción.\n* El envío queda en cola y sale al reconectar (escenario crítico 6).\n* Aplican las mismas reglas de rechazo, conflicto y no duplicación que en el armado.", "FT1-9": "**Como** usuario de Producción o Bodega, **quiero** que si se cae la conexión en Revisión o Envío/cierre la pantalla siga funcionando, **para** ajustar cantidades y no perder el documento.\n\n**Criterios de aceptación**\n\n* Con la pantalla abierta y la conexión cortada, puedo seguir ajustando cantidades y la pantalla no se va a blanco.\n* Se informa que el documento queda guardado en la tablet hasta recuperar la conexión, y el envío queda en cola (escenario 7).\n* Aprobar, rechazar, avanzar de etapa y enviar a FsMax siguen requiriendo señal y no se pueden ejecutar sin conexión.", "FT1-10": "**Como** usuario en faena, **quiero** que lo registrado sin señal se envíe solo al volver la red, sin duplicarse, **para** no perder ni repetir operaciones.\n\n**Criterios de aceptación**\n\n* Cada envío lleva un `Idempotency-Key` (UUID) y el servidor lo valida (tabla `IdempotencyRecord`). Misma clave y mismo contenido devuelve la respuesta guardada. Misma clave con otro contenido responde 422.\n* Si se corta la señal justo después de que el servidor recibió el envío, el reintento no duplica el cambio de estado (escenario crítico 3).\n* La sincronización parte al reconectar, cada 30 s mientras haya pendientes, al abrir la app y con el botón \"Sincronizar\".\n* Los envíos salen en orden por OP (máximo 2 OP en paralelo). Los reintentos esperan 5 s, 15 s, 45 s, 2 min y luego cada 5 min.\n* Los errores de red y 5xx se reintentan. Los 401 pausan la cola y piden iniciar sesión. Los 403, 409 y 422 son rechazos de negocio y no se reintentan.\n* Los guardados de borrador se fusionan: solo viaja el último por OP y etapa.\n* Si cambia el rol o el permiso del usuario mientras está sin señal, el servidor responde 403, se informa y no se reintenta.", "FT1-11": "**Como** usuario cuyo envío llegó segundo, **quiero** saber que la OP ya fue enviada y por quién, **para** no pisar el trabajo del otro.\n\n**Criterios de aceptación**\n\n* Prevalece el primer envío completo que confirma el servidor. No se suman cantidades ni se combinan registros. Un avance parcial no habilita la siguiente etapa.\n* El segundo envío recibe 409 con aviso: \"OP ya enviada desde otro dispositivo por \\[nombre\\] a las hh:mm\".\n* El contenido rechazado **no fluye** al proceso, pero se guarda como envío interrumpido (`InterruptedSubmission`).\n* La reportería tiene una columna nueva \"Estado de envío\": **Completo** si fluyó a la siguiente etapa, **Interrumpida** si no (escenario crítico 4).\n* Si el aprobador rechazó la OP mientras se trabajaba sin señal, el envío queda Interrumpida y el usuario reabre la OP en su estado actual.\n* Se usa la hora del servidor. La hora de la tablet (`X-Captured-At`) es solo informativa.\n\n**Supuesto a confirmar:** hoy el reporte tiene una fila por OP y etapa (se define con el PM el martes de la semana 3).", "FT1-12": "**Como** usuario de tablet, **quiero** ver si estoy online u offline y qué envíos tengo pendientes, **para** saber cuándo es seguro cerrar o irme.\n\n**Criterios de aceptación**\n\n* Un indicador permanente muestra online/offline (navigator.onLine más ping a `/health` cada 30 s).\n* Se muestra la cantidad de pendientes, la fecha y hora de la última sincronización y el avance (\"3 de 8 enviadas\").\n* Cada error o conflicto trae un mensaje que indica cómo corregirlo.\n* Cerrar sesión con pendientes se bloquea con \"Tienes N envíos pendientes. Conéctate para enviarlos antes de cerrar sesión\", pero se puede forzar (escenario 9).\n* Si otro usuario inicia sesión en la tablet, los pendientes del compañero se ven como \"Pendiente de \\[nombre\\]\" y no se envían con el token del nuevo (escenario 8).", "FT1-13": "**Como** usuario de Producción o Bodega, **quiero** que mi borrador se guarde también en el servidor, **para** retomarlo desde otro dispositivo, por ejemplo empezar en PC y seguir en la tablet.\n\n**Criterios de aceptación**\n\n* Doble guardado: el borrador se guarda siempre en la tablet o PC y, cuando hay señal, también en el servidor (`PreparationOrderDraft`).\n* Hay un borrador por OP y etapa (Revisión, Armado, Recepción, Envío/cierre), compartido por perfil: lo puede retomar otro usuario del mismo perfil y contrato, por ejemplo en un cambio de turno.\n* El borrador de Producción no lo ve Bodega, y viceversa. Solo lo leen y escriben usuarios con el perfil de esa etapa y el contrato.\n* Retomar desde otro equipo carga la versión correcta con el aviso \"Se cargó la versión guardada por \\[nombre\\] a las hh:mm\" (escenario 13).\n* Si el servidor tiene una versión más nueva, gana la más reciente y se informa quién la guardó (control de versión con `If-Match`, 409 si no coincide).\n* Los borradores que hoy están en el equipo (localStorage) no se migran y las claves antiguas se limpian al primer login.", "FT1-14": "**Como** usuario, **quiero** que mi avance se guarde solo y también con un botón, **para** no perder trabajo.\n\n**Criterios de aceptación**\n\n* Se mantiene el botón \"Guardar borrador\".\n* Hay guardado automático a los 2 s de la última edición y al salir de la pantalla.\n* Sin señal se guarda en la tablet y se encola. Al reconectar viaja solo el último guardado por OP y etapa.\n* El borrador del servidor es consultable desde cualquier dispositivo autorizado con señal.", "FT1-15": "**Como** usuario, **quiero** que al reabrir un borrador se revise contra el plan y el stock actuales, **para** no enviar datos desactualizados.\n\n**Criterios de aceptación**\n\n* Al reabrir, se comparan las cantidades con el plan y el stock vigentes, y se listan las diferencias sin recalcular nada. El usuario decide.\n* Al enviar una etapa, el borrador de esa etapa se elimina en la misma transacción.\n* Si otro usuario ya envió la OP, mi borrador queda sin efecto y se me avisa.\n* Quedan adaptados los tests existentes de drafts (unit y e2e `drafts-and-states`).", "FT1-16": "**Como** administrador de Aramark, **quiero** asignar un aprobador principal y hasta dos respaldos en cada nivel del centro de costo, **para** cubrir ausencias y turnos 4x3 / 10x10.\n\n**Criterios de aceptación**\n\n* Cada nivel (N1 y N2) acepta Principal, Respaldo 1 y Respaldo 2, y todos pueden aprobar en cualquier momento.\n* El mismo correo no puede ser principal y respaldo en el mismo nivel y contrato.\n* El porcentaje de aprobación se define por nivel y aplica igual al titular y a los respaldos.\n* Los aprobadores actuales quedan como Principal y activos tras la migración, verificable con conteos antes y después, idempotente y reversible.\n\n**Dependencia de Aramark:** lista de principales y respaldos por centro de costo y nivel.", "FT1-17": "**Como** administrador, **quiero** un panel para ver quién está activo e inactivo y cambiarlo con un clic, **para** acompañar la rotación de turnos sin tocar la parametrización del flujo.\n\n**Criterios de aceptación**\n\n* El panel está en el menú Administrador (`/dashboard/admin`), con tabla, búsqueda y filtros por centro de costo, nivel, rol y estado, paginados.\n* Cada fila tiene un switch para activar o desactivar al aprobador de respaldo.\n* Al desactivar a alguien con solicitudes pendientes, se muestra una advertencia antes de confirmar.", "FT1-18": "**Como** administrador, **quiero** activar o desactivar respaldos en bloque (por ejemplo, todos los 10x10 que entran de turno), **para** hacer el cambio de turno en un solo paso.\n\n**Criterios de aceptación**\n\n* La acción masiva se aplica por categoría, con una vista previa (`dryRun`) que muestra la cantidad de afectados, confirmación y resumen del resultado.\n* Una desactivación masiva que dejaría un nivel sin aprobador activo se bloquea y lista los centros de costo afectados (escenario 15).", "FT1-19": "**Como** administrador, **quiero** que el sistema impida dejar un nivel sin aprobador activo, **para** que ninguna OP quede trabada.\n\n**Criterios de aceptación**\n\n* La regla aplica a la acción individual, masiva y al mantenedor, y la respuesta indica qué centros de costo quedarían descubiertos.\n* La reasignación automática del job de aprobadores no ocurre en silencio (siempre notifica).\n\n**Fuera de alcance / opcional (cotización aparte):** reasignación automática por plazo o turno.", "FT1-20": "**Como** aprobador activo, **quiero** recibir la solicitud y el correo junto con los demás activos del nivel, **para** que la OP la resuelva quien esté disponible.\n\n**Criterios de aceptación**\n\n* La solicitud y el correo salen al mismo tiempo a todos los aprobadores activos del nivel y no a los inactivos (escenario 14).\n* La autorización pasa a \"el usuario es aprobador activo del nivel pendiente del contrato\".\n* Si dos aprobadores actúan a la vez, resuelve el primero. El segundo recibe 409 con quién resolvió (escenario 16), y los demás reciben aviso de que ya se resolvió.\n* Los flujos Producción→Bodega y Bodega→Producción se comportan igual.", "FT1-21": "**Como** aprobador de respaldo activo, **quiero** ver las solicitudes pendientes de mi nivel, incluido lo que estaba pendiente del aprobador al que reemplazo, **para** poder resolver sin pedir que me reenvíen nada.\n\n**Criterios de aceptación**\n\n* La bandeja muestra las pendientes del contrato y nivel donde soy aprobador activo.\n* Si me desactivan, dejo de ver y de poder resolver las pendientes. Los activos las siguen viendo.", "FT1-22": "**Como** administrador, **quiero** que quede registrado quién activó o desactivó a cada aprobador, y que los reportes distingan si aprobó el titular o un respaldo, **para** tener trazabilidad.\n\n**Criterios de aceptación**\n\n* Se registra cada cambio de estado (`ApproverStatusAudit`): aprobador, estado anterior y nuevo, quién lo cambió, cuándo y origen (individual o masivo).\n* Los reportes de OP muestran quién aprobó y si fue como principal o respaldo.", "FT1-23": "**Como** administrador, **quiero** exportar el listado de aprobadores a Excel, **para** compartirlo y revisarlo fuera del sistema.\n\n**Criterios de aceptación**\n\n* El botón Exportar genera un xlsx con los mismos filtros que la pantalla y la fecha de generación.\n* El Excel exportado respeta los filtros aplicados."};
+  // Grabación de la demo de cada entrega (poner la URL cuando esté disponible; vacío = botón deshabilitado).
+  var DEMOS = { 1: '', 2: '', 3: '' };
+  var WEIGHT_CURSO = 0.5; // una historia En curso cuenta como la mitad de una Listo en el avance real
+  var JIRA_URL = 'https://drimo.atlassian.net/browse/';
+  var BOARD_URL = 'https://drimo.atlassian.net/jira/software/projects/FT1/boards/1179';
 
   var HITOS = [
     { d: 11, t: 'qa', l: 'QA' },
@@ -466,13 +527,156 @@
     g.textContent = '';
     g.style.setProperty('--days', DAYS);
 
+
+    // ---- Detalle de una entrega (ventana modal)
+    function inline(parent, t) {
+      t = t.replace(/\\([\[\]])/g, '$1');
+      t.split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (q) {
+        if (!q) return;
+        if (q.charAt(0) === '`' && q.length > 2) parent.appendChild(el('code', '', q.slice(1, -1)));
+        else if (q.slice(0, 2) === '**' && q.length > 4) parent.appendChild(el('strong', '', q.slice(2, -2)));
+        else parent.appendChild(document.createTextNode(q));
+      });
+    }
+    function md(box, text) {
+      var ul = null;
+      text.split('\n').forEach(function (line) {
+        line = line.replace(/\s+$/, '');
+        if (!line) { ul = null; return; }
+        var m = /^\* (.*)$/.exec(line);
+        if (m) { if (!ul) { ul = el('ul'); box.appendChild(ul); } var li = el('li'); inline(li, m[1]); ul.appendChild(li); return; }
+        ul = null;
+        var h = /^\*\*([^*]+)\*\*$/.exec(line);
+        if (h) { box.appendChild(el('h5', '', h[1])); return; }
+        var pp = el('p'); inline(pp, line); box.appendChild(pp);
+      });
+    }
+    function T2(str) { return str.replace(/\b([Ee])n \{/g, function (m, e) { return (e === 'E' ? 'El' : 'el') + ' {'; }).replace(/\{(\d+)\}/g, function (m, n) { return fmt(dt(off(+n))); }); }
+
+    var modal = document.getElementById('modal'), mpanel = document.getElementById('mpanel'), lastFocus = null;
+    function closeDetail() {
+      modal.hidden = true;
+      document.body.classList.remove('mopen');
+      document.removeEventListener('keydown', onKey);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { closeDetail(); return; }
+      if (e.key !== 'Tab') return;
+      var f = [].slice.call(mpanel.querySelectorAll('button:not([disabled]), a[href], summary')).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeDetail(); });
+
+    function openDetail(c, grp, opener) {
+      lastFocus = opener;
+      var jh = grp.jh, hs = hitoStatus(jh);
+      var keys = Object.keys(STORIES).filter(function (k) { return STORY_HITO[k] === jh; });
+      mpanel.textContent = '';
+      var x = el('button', 'mclose', '\u00D7'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.addEventListener('click', closeDetail);
+      mpanel.appendChild(x);
+      var tg = el('div', 'mtag'); tg.appendChild(el('span', '', c.tag)); tg.appendChild(badge(grp.status)); mpanel.appendChild(tg);
+      var h2 = el('h2', '', c.what); h2.id = 'mtitle'; mpanel.appendChild(h2);
+      var ex = c.gs.map(function (id) { return GROUPS.filter(function (y) { return y.id === id; })[0].extra; }).join(' ');
+      mpanel.appendChild(el('p', 'mdesc', T2(ex)));
+
+      // Fechas
+      var start = 1e9;
+      GROUPS.forEach(function (gr) { gr.rows.forEach(function (row) {
+        if (row.k && STORY_HITO[row.k] === jh && row.adj) row.adj.forEach(function (sg) { if (!sg.fin) start = Math.min(start, sg.a); });
+      }); });
+      var doneDates = keys.filter(function (k) { return STORY_ST[k] === 'listo'; }).map(function (k) { return doneN(k); });
+      mpanel.appendChild(el('h4', '', 'Fechas'));
+      var dg = el('div', 'mdates');
+      function dbox(l, v, sub) { var b = el('div', 'mdate'); b.appendChild(el('small', '', l)); b.appendChild(el('b', '', v)); if (sub) b.appendChild(el('em', '', sub)); dg.appendChild(b); }
+      dbox('Inicio', start < 1e9 ? fmt(dt(start)) : '—', hs.done + hs.run > 0 ? 'según Jira y su sprint' : 'planificado');
+      c.dates.forEach(function (d) { dbox(d.l, fmt(dt(off(d.n))), 'planificado'); });
+      dbox('Historias cerradas', doneDates.length === keys.length ? fmt(dt(off(Math.max.apply(null, doneDates)))) : '—',
+        doneDates.length === keys.length ? 'todas en Listo en Jira' : (keys.length - doneDates.length) + ' de ' + keys.length + ' por cerrar');
+      mpanel.appendChild(dg);
+
+      // Avance
+      mpanel.appendChild(el('h4', '', 'Avance según Jira'));
+      var pb = el('div', 'pbar'), pl = el('i', 'l'), pc = el('i', 'c');
+      pl.style.width = (hs.done / hs.total * 100) + '%'; pc.style.width = (hs.run / hs.total * 100) + '%';
+      pb.appendChild(pl); pb.appendChild(pc); mpanel.appendChild(pb);
+      mpanel.appendChild(el('p', 'mp', hs.done + ' de ' + hs.total + ' historias en Listo' + (hs.run ? ', ' + hs.run + ' en curso' : '') + (hs.total - hs.done - hs.run ? ', ' + (hs.total - hs.done - hs.run) + ' por hacer' : '') + '.'));
+
+      // Demo
+      mpanel.appendChild(el('h4', '', 'Demo'));
+      var dr = el('div', 'mrow'), url = DEMOS[jh];
+      if (url) {
+        var da = el('a', 'btn', 'Ver demo'); da.href = url; da.target = '_blank'; da.rel = 'noopener'; dr.appendChild(da);
+        dr.appendChild(el('span', 'mp', 'Grabación de la demo de esta entrega.'));
+      } else {
+        var db = el('button', 'btn', 'Ver demo'); db.type = 'button'; db.disabled = true; db.title = 'La grabación todavía no está disponible'; dr.appendChild(db);
+        dr.appendChild(el('span', 'mp', 'La grabación todavía no está disponible.'));
+      }
+      mpanel.appendChild(dr);
+
+      // Dependencias y supuestos (de las notas de las historias en Jira y del plan)
+      var notes = c.needs.map(function (n) { return { t: T2(n) }; });
+      keys.forEach(function (k) {
+        var m = /^\*\*((?:Dependencia|Supuesto|Fuera de alcance)[^*]*?):\*\*\s*(.+)$/m.exec(STORY_DESC[k] || '');
+        if (m) notes.push({ k: k, l: m[1], t: m[2] });
+      });
+      if (notes.length) {
+        mpanel.appendChild(el('h4', '', 'Dependencias, supuestos y alcance'));
+        var ul = el('ul', 'mlist');
+        notes.forEach(function (n) {
+          var li = el('li');
+          if (n.l) { li.appendChild(el('strong', '', n.l + ' · ')); li.appendChild(document.createTextNode(n.t + ' ')); var sm2 = el('small', '', '(' + n.k + ')'); li.appendChild(sm2); }
+          else li.appendChild(document.createTextNode(n.t));
+          ul.appendChild(li);
+        });
+        mpanel.appendChild(ul);
+      }
+
+      // Historias (acordeón)
+      mpanel.appendChild(el('h4', '', 'Historias de usuario (' + keys.length + ')'));
+      var acc = el('div', 'macc');
+      keys.forEach(function (k) {
+        var info = STORIES[k], det = el('details'), sum = el('summary');
+        var kk = el('span', 'sk ' + info[2], k); sum.appendChild(kk);
+        sum.appendChild(el('span', 'stt', info[1]));
+        var sb = el('span', 'sb');
+        sb.appendChild(badge(STORY_ST[k] || 'pendiente'));
+        if (STORY_DONE[k]) sb.appendChild(el('span', '', STORY_DONE[k].split(' ')[0]));
+        sum.appendChild(sb);
+        det.appendChild(sum);
+        var body = el('div', 'body');
+        md(body, STORY_DESC[k] || 'Sin descripción en Jira.');
+        var jl = el('a', 'jl', 'Abrir ' + k + ' en Jira \u2197'); jl.href = JIRA_URL + k; jl.target = '_blank'; jl.rel = 'noopener';
+        body.appendChild(jl);
+        det.appendChild(body);
+        acc.appendChild(det);
+      });
+      mpanel.appendChild(acc);
+
+      var ft = el('div', 'mfoot');
+      var bl = el('a', '', 'Ver el tablero en Jira \u2197'); bl.href = BOARD_URL; bl.target = '_blank'; bl.rel = 'noopener';
+      ft.appendChild(bl);
+      var cl = el('button', 'btn ghost', 'Cerrar'); cl.type = 'button'; cl.addEventListener('click', closeDetail);
+      ft.appendChild(cl);
+      mpanel.appendChild(ft);
+
+      modal.hidden = false;
+      modal.scrollTop = 0;
+      document.body.classList.add('mopen');
+      document.addEventListener('keydown', onKey);
+      x.focus();
+    }
+
     // Tarjetas de producción por hito
     var cards = document.getElementById('cards');
     cards.textContent = '';
     [
-      { tag: 'H1 · Mejora de conexión', g: 'E1', what: 'Reintentos, aviso sin conexión y sesión de 12 h', dates: [{ l: 'QA', n: 11 }, { l: 'Producción', n: 14 }] },
-      { tag: 'H2 · Operación sin señal', g: 'E2', what: 'Armado y recepción sin señal, Revisión y Envío/cierre resilientes', dates: [{ l: 'UAT de conectividad', n: 17 }, { l: 'Producción', n: 18 }] },
-      { tag: 'H3 · P1 y P2', g: 'E4', what: 'Borradores con doble guardado y aprobadores de respaldo', dates: [{ l: 'QA y demo', n: 25 }, { l: 'UAT', n: 30 }, { l: 'Producción', n: 31 }] }
+      { tag: 'H1 · Mejora de conexión', g: 'E1', gs: ['E1'], what: 'Reintentos, aviso sin conexión y sesión de 12 h', dates: [{ l: 'QA', n: 11 }, { l: 'Producción', n: 14 }], needs: [] },
+      { tag: 'H2 · Operación sin señal', g: 'E2', gs: ['E2'], what: 'Armado y recepción sin señal, Revisión y Envío/cierre resilientes', dates: [{ l: 'UAT de conectividad', n: 17 }, { l: 'Producción', n: 18 }], needs: ['Aramark: disponibilidad para el UAT de conectividad del {17}, con pruebas en su tablet.'] },
+      { tag: 'H3 · P1 y P2', g: 'E4', gs: ['E3', 'E4'], what: 'Borradores con doble guardado y aprobadores de respaldo', dates: [{ l: 'QA y demo', n: 25 }, { l: 'UAT', n: 30 }, { l: 'Producción', n: 31 }], needs: ['Aramark: validar las reglas de aprobadores en la demo del {25}.', 'Aramark: hacer el UAT de borradores y aprobadores el {30}.'] }
     ].sort(function (x, y) { return x.dates[0].n - y.dates[0].n; }).forEach(function (c) {
       var grp = GROUPS.filter(function (x) { return x.id === c.g; })[0];
       var card = el('div', 'card');
@@ -494,15 +698,20 @@
       card.appendChild(el('p', 'what', c.what));
       var hs = hitoStatus(grp.jh);
       card.appendChild(el('p', 'qa', 'Jira: ' + hs.done + ' de ' + hs.total + ' historias del hito en Listo' + (hs.run ? ', ' + hs.run + ' en curso' : '') + '.'));
+      var cta = el('div', 'cta');
       var btn = el('button', 'btn', 'Ver detalle');
       btn.type = 'button';
-      card.appendChild(btn);
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.addEventListener('click', function () { openDetail(c, grp, btn); });
+      cta.appendChild(btn);
+      card.appendChild(cta);
       cards.appendChild(card);
     });
 
     // Avance real vs. esperado del proyecto
     var allS = Object.keys(STORIES), listas = allS.filter(function (k) { return STORY_ST[k] === 'listo'; }).length;
-    var real = listas / allS.length * 100;
+    var encurso = allS.filter(function (k) { return STORY_ST[k] === 'curso'; }).length;
+    var real = (listas + WEIGHT_CURSO * encurso) / allS.length * 100;
     var elapsed = WORK.filter(function (w) { return w <= Math.round((snapDate - kick) / 86400000); }).length;
     var esperado = Math.min(elapsed, WORK.length) / WORK.length * 100;
     var gap = esperado - real, sem = gap <= 10 ? 'verde' : (gap <= 30 ? 'amarillo' : 'rojo');
@@ -517,7 +726,7 @@
       kp.appendChild(x);
       return x;
     }
-    kpi('', 'Avance real del proyecto', Math.round(real) + '%', listas + ' de ' + allS.length + ' historias en Listo');
+    kpi('', 'Avance real del proyecto', Math.round(real) + '%', listas + ' en Listo + ' + encurso + ' en curso (a ' + Math.round(WEIGHT_CURSO * 100) + '%) de ' + allS.length + ' historias');
     kpi('', 'Avance esperado del proyecto', Math.round(esperado) + '%', Math.min(elapsed, WORK.length) + ' de ' + WORK.length + ' días hábiles transcurridos');
     var semBox = kpi('sem ' + sem, 'Semáforo', sem === 'verde' ? 'En ritmo' : (sem === 'amarillo' ? 'Atención' : 'Crítico'),
       gap <= 0 ? 'por encima de lo esperado' : Math.round(gap) + ' puntos por debajo de lo esperado');
