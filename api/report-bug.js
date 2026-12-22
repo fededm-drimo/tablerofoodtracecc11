@@ -151,7 +151,8 @@ async function sendMail(c, d, cls, key) {
       headers: { Authorization: 'Bearer ' + c.resend, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: c.from || 'FoodTrace <onboarding@resend.dev>', to: c.to, reply_to: d.email, subject, html, text }),
     });
-    return r.ok;
+    if (!r.ok) { const t = await r.text().catch(() => ''); const err = new Error('Resend ' + r.status + ' ' + t.slice(0, 300)); throw err; }
+    return true;
   }
   if (c.sendgrid && c.from) {
     const r = await fetch('https://api.sendgrid.com/v3/mail/send', {
@@ -165,9 +166,10 @@ async function sendMail(c, d, cls, key) {
         content: [{ type: 'text/plain', value: text }, { type: 'text/html', value: html }],
       }),
     });
-    return r.ok;
+    if (!r.ok) { const t = await r.text().catch(() => ''); throw new Error('SendGrid ' + r.status + ' ' + t.slice(0, 300)); }
+    return true;
   }
-  return false;
+  throw new Error('Sin proveedor de mail configurado (falta RESEND_API_KEY o SENDGRID_API_KEY + REPORT_FROM)');
 }
 
 module.exports = async function handler(req, res) {
@@ -215,8 +217,9 @@ module.exports = async function handler(req, res) {
   }
 
   let emailSent = false;
-  try { emailSent = await sendMail(c, d, cls, key); } catch (e) { console.error('report-bug: mail', e.message); }
+  let mailError = null;
+  try { emailSent = await sendMail(c, d, cls, key); } catch (e) { mailError = String(e.message || e).slice(0, 300); console.error('report-bug: mail', mailError); }
 
   if (!key && !emailSent) return res.status(502).json({ error: 'envio' });
-  return res.status(200).json({ ok: true, issueKey: key, clasificacion: cls.clasificacion, emailSent });
+  return res.status(200).json({ ok: true, issueKey: key, clasificacion: cls.clasificacion, emailSent, mailError });
 };
