@@ -100,6 +100,19 @@
   .pbar .l { background: var(--st-done); } .pbar .c { background: var(--st-run); }
   .mp { margin: 0; font-size: 12.5px; color: var(--muted); }
   .mrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .mvid { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+  .qgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; margin-top: 10px; }
+  .qth { padding: 0; font: inherit; color: var(--fg); text-align: left; cursor: pointer; background: var(--group); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .qth:hover { border-color: var(--brand-l); }
+  .qth:focus-visible { outline: 2px solid var(--brand-l); outline-offset: 2px; }
+  .qth img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; }
+  .qth span { display: block; padding: 4px 7px 6px; font-size: 10.5px; line-height: 1.3; color: var(--muted); }
+  .lbx { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: rgba(5, 4, 14, 0.93); }
+  .lbx[hidden] { display: none; }
+  .lbx img { max-width: 100%; max-height: 76vh; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .lbx .lbcap { color: var(--fg); font-size: 13.5px; text-align: center; max-width: 900px; }
+  .lbx .lbcap small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .lbx .lbnav { display: flex; gap: 10px; align-items: center; }
   .mlist { margin: 0; padding-left: 18px; font-size: 13px; color: var(--fg); }
   .mlist li { margin-bottom: 4px; }
   .mlist li small { color: var(--muted); }
@@ -289,7 +302,7 @@
   <section class="deliv" id="deliv"></section>
 
   <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras de las historias de conectividad salen de Jira: empiezan el día en que pasaron a En curso y terminan el día en que pasaron a Listo (con ✓); si siguen abiertas, la barra rayada llega hasta la fecha de esta actualización. En E2 las barras llegan hasta el UAT de conectividad. Las historias de borradores y aprobadores, que siguen en Por hacer, usan las fechas del plan técnico, sin días ya pasados. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 11:43 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:43</span>.</p>
+  <p class="upd">Última actualización: 22/12/2026 11:52 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:52</span>.</p>
 </main>
 
 <div class="modal" id="modal" hidden><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mtitle" id="mpanel"></div></div>
@@ -405,6 +418,28 @@
   var STORY_DESC = {"FT1-4": "**Como** usuario de Producción o Bodega, **quiero** que FoodTrace reintente solo y me avise cuando se corta la conexión, **para** no ver errores ni perder lo que estoy haciendo por una caída breve.\n\n**Criterios de aceptación**\n\n* Un corte de 30 s mientras carga una OP no muestra error: la app reintenta y la carga termina al volver la red.\n* Los reintentos aplican solo a errores de red, timeout (15 s) y 5xx, con esperas de 1, 2 y 4 s, hasta 3 veces.\n* Un error de red no borra la cookie ni redirige a `/login`. Solo un 401 real cierra la sesión.\n* El aviso \"Sin conexión. Lo que registres queda guardado en esta tablet.\" aparece en menos de 5 s tras perder la red y desaparece al recuperarla.\n* Las 4 pantallas de la OP (Revisión, Armado, Recepción, Envío/cierre) nunca quedan en blanco.", "FT1-5": "**Como** usuario en faena, **quiero** que mi sesión dure todo el turno, **para** no tener que volver a iniciar sesión donde no hay señal.\n\n**Criterios de aceptación**\n\n* El token dura 12 h, configurable (`Auth:TokenLifetimeHours`), y la sesión sigue válida a las 11 h.\n* No existe inicio de sesión sin conexión, ni cambio de usuario sin señal.\n* Si la sesión vence con envíos pendientes, la cola se conserva. Al iniciar sesión el mismo usuario, los envíos salen.\n* La MFA se hace en MyAccess al iniciar con señal y no se vuelve a pedir sin conexión.", "FT1-6": "**Como** usuario de tablet, **quiero** instalar FoodTrace y abrirla aunque no haya señal, **para** poder entrar a trabajar en la bodega de tránsito.\n\n**Criterios de aceptación**\n\n* FoodTrace se instala desde Chrome en la tablet de Aramark, con ícono y colores de Aramark.\n* Con la OP abierta previamente con señal, en modo avión y tras recargar, la app abre y muestra la OP desde la tablet (escenario crítico 1).\n* Los datos de las OP se guardan en la tablet (IndexedDB) y se pide almacenamiento persistente al navegador.\n* Abrir una OP que nunca se abrió con señal muestra \"Esta OP necesita señal para abrirse\".\n* Una versión nueva de la app no se activa mientras haya envíos pendientes. Se ofrece \"Hay una nueva versión, toca para actualizar\" cuando la cola está vacía (escenario 11).\n\n**Dependencia de Aramark:** tablet Android con Chrome actualizado que permita instalar la PWA.", "FT1-7": "**Como** ayudante de Bodega, **quiero** registrar cantidades, lotes y vencimientos sin señal, **para** armar las canastas en la bodega de tránsito sin depender de la red.\n\n**Criterios de aceptación**\n\n* Sin señal puedo registrar y editar cantidades, lotes y vencimientos (incluidos multilote y cantidades por sitio/comedor), y guardar el avance.\n* Armar y enviar la etapa completa sin señal deja el envío en cola. Al volver la señal se envía sin duplicados (escenario crítico 2).\n* Si el armado supera el umbral de desviación, la aprobación se genera en el servidor al sincronizar y la tablet lo muestra (escenario crítico 5).\n* Sin señal se ve el stock de FsMax como \"Stock al hh:mm\", sin recalcular.\n* Si el servidor rechaza la operación (por ejemplo por stock), se muestra el motivo y no se reintenta. El usuario corrige con señal (escenario 12).", "FT1-8": "**Como** usuario de Producción, **quiero** registrar la recepción y sus incidencias sin señal, **para** recibir las canastas aunque la zona no tenga cobertura.\n\n**Criterios de aceptación**\n\n* Sin señal puedo registrar cantidades, lotes, vencimientos e incidencias de la recepción.\n* El envío queda en cola y sale al reconectar (escenario crítico 6).\n* Aplican las mismas reglas de rechazo, conflicto y no duplicación que en el armado.", "FT1-9": "**Como** usuario de Producción o Bodega, **quiero** que si se cae la conexión en Revisión o Envío/cierre la pantalla siga funcionando, **para** ajustar cantidades y no perder el documento.\n\n**Criterios de aceptación**\n\n* Con la pantalla abierta y la conexión cortada, puedo seguir ajustando cantidades y la pantalla no se va a blanco.\n* Se informa que el documento queda guardado en la tablet hasta recuperar la conexión, y el envío queda en cola (escenario 7).\n* Aprobar, rechazar, avanzar de etapa y enviar a FsMax siguen requiriendo señal y no se pueden ejecutar sin conexión.", "FT1-10": "**Como** usuario en faena, **quiero** que lo registrado sin señal se envíe solo al volver la red, sin duplicarse, **para** no perder ni repetir operaciones.\n\n**Criterios de aceptación**\n\n* Cada envío lleva un `Idempotency-Key` (UUID) y el servidor lo valida (tabla `IdempotencyRecord`). Misma clave y mismo contenido devuelve la respuesta guardada. Misma clave con otro contenido responde 422.\n* Si se corta la señal justo después de que el servidor recibió el envío, el reintento no duplica el cambio de estado (escenario crítico 3).\n* La sincronización parte al reconectar, cada 30 s mientras haya pendientes, al abrir la app y con el botón \"Sincronizar\".\n* Los envíos salen en orden por OP (máximo 2 OP en paralelo). Los reintentos esperan 5 s, 15 s, 45 s, 2 min y luego cada 5 min.\n* Los errores de red y 5xx se reintentan. Los 401 pausan la cola y piden iniciar sesión. Los 403, 409 y 422 son rechazos de negocio y no se reintentan.\n* Los guardados de borrador se fusionan: solo viaja el último por OP y etapa.\n* Si cambia el rol o el permiso del usuario mientras está sin señal, el servidor responde 403, se informa y no se reintenta.", "FT1-11": "**Como** usuario cuyo envío llegó segundo, **quiero** saber que la OP ya fue enviada y por quién, **para** no pisar el trabajo del otro.\n\n**Criterios de aceptación**\n\n* Prevalece el primer envío completo que confirma el servidor. No se suman cantidades ni se combinan registros. Un avance parcial no habilita la siguiente etapa.\n* El segundo envío recibe 409 con aviso: \"OP ya enviada desde otro dispositivo por \\[nombre\\] a las hh:mm\".\n* El contenido rechazado **no fluye** al proceso, pero se guarda como envío interrumpido (`InterruptedSubmission`).\n* La reportería tiene una columna nueva \"Estado de envío\": **Completo** si fluyó a la siguiente etapa, **Interrumpida** si no (escenario crítico 4).\n* Si el aprobador rechazó la OP mientras se trabajaba sin señal, el envío queda Interrumpida y el usuario reabre la OP en su estado actual.\n* Se usa la hora del servidor. La hora de la tablet (`X-Captured-At`) es solo informativa.\n\n**Supuesto a confirmar:** hoy el reporte tiene una fila por OP y etapa (se define con el PM el martes de la semana 3).", "FT1-12": "**Como** usuario de tablet, **quiero** ver si estoy online u offline y qué envíos tengo pendientes, **para** saber cuándo es seguro cerrar o irme.\n\n**Criterios de aceptación**\n\n* Un indicador permanente muestra online/offline (navigator.onLine más ping a `/health` cada 30 s).\n* Se muestra la cantidad de pendientes, la fecha y hora de la última sincronización y el avance (\"3 de 8 enviadas\").\n* Cada error o conflicto trae un mensaje que indica cómo corregirlo.\n* Cerrar sesión con pendientes se bloquea con \"Tienes N envíos pendientes. Conéctate para enviarlos antes de cerrar sesión\", pero se puede forzar (escenario 9).\n* Si otro usuario inicia sesión en la tablet, los pendientes del compañero se ven como \"Pendiente de \\[nombre\\]\" y no se envían con el token del nuevo (escenario 8).", "FT1-13": "**Como** usuario de Producción o Bodega, **quiero** que mi borrador se guarde también en el servidor, **para** retomarlo desde otro dispositivo, por ejemplo empezar en PC y seguir en la tablet.\n\n**Criterios de aceptación**\n\n* Doble guardado: el borrador se guarda siempre en la tablet o PC y, cuando hay señal, también en el servidor (`PreparationOrderDraft`).\n* Hay un borrador por OP y etapa (Revisión, Armado, Recepción, Envío/cierre), compartido por perfil: lo puede retomar otro usuario del mismo perfil y contrato, por ejemplo en un cambio de turno.\n* El borrador de Producción no lo ve Bodega, y viceversa. Solo lo leen y escriben usuarios con el perfil de esa etapa y el contrato.\n* Retomar desde otro equipo carga la versión correcta con el aviso \"Se cargó la versión guardada por \\[nombre\\] a las hh:mm\" (escenario 13).\n* Si el servidor tiene una versión más nueva, gana la más reciente y se informa quién la guardó (control de versión con `If-Match`, 409 si no coincide).\n* Los borradores que hoy están en el equipo (localStorage) no se migran y las claves antiguas se limpian al primer login.", "FT1-14": "**Como** usuario, **quiero** que mi avance se guarde solo y también con un botón, **para** no perder trabajo.\n\n**Criterios de aceptación**\n\n* Se mantiene el botón \"Guardar borrador\".\n* Hay guardado automático a los 2 s de la última edición y al salir de la pantalla.\n* Sin señal se guarda en la tablet y se encola. Al reconectar viaja solo el último guardado por OP y etapa.\n* El borrador del servidor es consultable desde cualquier dispositivo autorizado con señal.", "FT1-15": "**Como** usuario, **quiero** que al reabrir un borrador se revise contra el plan y el stock actuales, **para** no enviar datos desactualizados.\n\n**Criterios de aceptación**\n\n* Al reabrir, se comparan las cantidades con el plan y el stock vigentes, y se listan las diferencias sin recalcular nada. El usuario decide.\n* Al enviar una etapa, el borrador de esa etapa se elimina en la misma transacción.\n* Si otro usuario ya envió la OP, mi borrador queda sin efecto y se me avisa.\n* Quedan adaptados los tests existentes de drafts (unit y e2e `drafts-and-states`).", "FT1-16": "**Como** administrador de Aramark, **quiero** asignar un aprobador principal y hasta dos respaldos en cada nivel del centro de costo, **para** cubrir ausencias y turnos 4x3 / 10x10.\n\n**Criterios de aceptación**\n\n* Cada nivel (N1 y N2) acepta Principal, Respaldo 1 y Respaldo 2, y todos pueden aprobar en cualquier momento.\n* El mismo correo no puede ser principal y respaldo en el mismo nivel y contrato.\n* El porcentaje de aprobación se define por nivel y aplica igual al titular y a los respaldos.\n* Los aprobadores actuales quedan como Principal y activos tras la migración, verificable con conteos antes y después, idempotente y reversible.\n\n**Dependencia de Aramark:** lista de principales y respaldos por centro de costo y nivel.", "FT1-17": "**Como** administrador, **quiero** un panel para ver quién está activo e inactivo y cambiarlo con un clic, **para** acompañar la rotación de turnos sin tocar la parametrización del flujo.\n\n**Criterios de aceptación**\n\n* El panel está en el menú Administrador (`/dashboard/admin`), con tabla, búsqueda y filtros por centro de costo, nivel, rol y estado, paginados.\n* Cada fila tiene un switch para activar o desactivar al aprobador de respaldo.\n* Al desactivar a alguien con solicitudes pendientes, se muestra una advertencia antes de confirmar.", "FT1-18": "**Como** administrador, **quiero** activar o desactivar respaldos en bloque (por ejemplo, todos los 10x10 que entran de turno), **para** hacer el cambio de turno en un solo paso.\n\n**Criterios de aceptación**\n\n* La acción masiva se aplica por categoría, con una vista previa (`dryRun`) que muestra la cantidad de afectados, confirmación y resumen del resultado.\n* Una desactivación masiva que dejaría un nivel sin aprobador activo se bloquea y lista los centros de costo afectados (escenario 15).", "FT1-19": "**Como** administrador, **quiero** que el sistema impida dejar un nivel sin aprobador activo, **para** que ninguna OP quede trabada.\n\n**Criterios de aceptación**\n\n* La regla aplica a la acción individual, masiva y al mantenedor, y la respuesta indica qué centros de costo quedarían descubiertos.\n* La reasignación automática del job de aprobadores no ocurre en silencio (siempre notifica).\n\n**Fuera de alcance / opcional (cotización aparte):** reasignación automática por plazo o turno.", "FT1-20": "**Como** aprobador activo, **quiero** recibir la solicitud y el correo junto con los demás activos del nivel, **para** que la OP la resuelva quien esté disponible.\n\n**Criterios de aceptación**\n\n* La solicitud y el correo salen al mismo tiempo a todos los aprobadores activos del nivel y no a los inactivos (escenario 14).\n* La autorización pasa a \"el usuario es aprobador activo del nivel pendiente del contrato\".\n* Si dos aprobadores actúan a la vez, resuelve el primero. El segundo recibe 409 con quién resolvió (escenario 16), y los demás reciben aviso de que ya se resolvió.\n* Los flujos Producción→Bodega y Bodega→Producción se comportan igual.", "FT1-21": "**Como** aprobador de respaldo activo, **quiero** ver las solicitudes pendientes de mi nivel, incluido lo que estaba pendiente del aprobador al que reemplazo, **para** poder resolver sin pedir que me reenvíen nada.\n\n**Criterios de aceptación**\n\n* La bandeja muestra las pendientes del contrato y nivel donde soy aprobador activo.\n* Si me desactivan, dejo de ver y de poder resolver las pendientes. Los activos las siguen viendo.", "FT1-22": "**Como** administrador, **quiero** que quede registrado quién activó o desactivó a cada aprobador, y que los reportes distingan si aprobó el titular o un respaldo, **para** tener trazabilidad.\n\n**Criterios de aceptación**\n\n* Se registra cada cambio de estado (`ApproverStatusAudit`): aprobador, estado anterior y nuevo, quién lo cambió, cuándo y origen (individual o masivo).\n* Los reportes de OP muestran quién aprobó y si fue como principal o respaldo.", "FT1-23": "**Como** administrador, **quiero** exportar el listado de aprobadores a Excel, **para** compartirlo y revisarlo fuera del sistema.\n\n**Criterios de aceptación**\n\n* El botón Exportar genera un xlsx con los mismos filtros que la pantalla y la fecha de generación.\n* El Excel exportado respeta los filtros aplicados."};
   // Grabación de la demo de cada entrega (poner la URL cuando esté disponible; vacío = botón deshabilitado).
   var DEMOS = { 1: '', 2: '', 3: '' };
+  // Recorrido por el ambiente QA (capturas reales de solo lectura del 22/12/2026 y video armado con ellas).
+  var QA_SHOTS = {
+    login: ['qa/01-login.jpg', 'Acceso por perfil', 'Usuarios simulados en QA; cada perfil ve solo sus módulos'],
+    panel: ['qa/02-prod-panel.jpg', 'Producción: panel', 'Métricas diarias por tipo de sala'],
+    ord: ['qa/03-prod-ordenes.jpg', 'Producción: órdenes', 'Listado con filtros por servicio, sala, estado y fecha'],
+    det: ['qa/04-prod-detalle.jpg', 'Producción: detalle de orden', 'Materia prima, stock, historial y recetas'],
+    off1: ['qa/05-offline-ordenes.jpg', 'Offline: listado', 'Indicador de conexión y botón de descarga por orden'],
+    off2: ['qa/06-offline-dispositivo.jpg', 'Offline: en este dispositivo', 'Aquí quedan las órdenes descargadas para trabajar sin señal'],
+    bod: ['qa/07-bodega-panel.jpg', 'Bodega: panel', 'Progreso y consumo del día'],
+    ent: ['qa/08-bodega-entregas.jpg', 'Bodega: entregas', 'Órdenes pendientes de entrega'],
+    apr: ['qa/09-aprobaciones.jpg', 'Aprobador N1 / N2: bandeja', 'Órdenes pendientes de aprobación, con filtros'],
+    adm1: ['qa/10-admin-centros.jpg', 'Administrador: centros de costo', 'Configuración con 1.º y 2.º aprobador'],
+    adm2: ['qa/11-admin-aprobadores.jpg', 'Administrador: aprobadores', 'Nombre, correo y porcentaje de cada aprobador']
+  };
+  var QA = {
+    1: { video: 'qa/qa-offline.mp4', poster: 'qa/poster-offline.jpg', keys: ['login', 'panel', 'ord', 'det', 'off1', 'off2', 'bod', 'ent'],
+         note: 'Recorrido de solo lectura por Producción, Offline y Bodega.' },
+    2: { video: 'qa/qa-offline.mp4', poster: 'qa/poster-offline.jpg', keys: ['login', 'panel', 'ord', 'det', 'off1', 'off2', 'bod', 'ent'],
+         note: 'Recorrido de solo lectura por Producción, Offline y Bodega. La pérdida real de señal se valida en el UAT de conectividad.' },
+    3: { video: 'qa/qa-aprobadores.mp4', poster: 'qa/poster-aprobadores.jpg', keys: ['login', 'apr', 'adm1', 'adm2'],
+         note: 'Recorrido de solo lectura por la bandeja de aprobaciones y la configuración de aprobadores. La funcionalidad de borradores no apareció en este recorrido.' }
+  };
   var WEIGHT_CURSO = 0.5; // una historia En curso cuenta como la mitad de una Listo en el avance real
   var JIRA_URL = 'https://drimo.atlassian.net/browse/';
   var BOARD_URL = 'https://drimo.atlassian.net/jira/software/projects/FT1/boards/1179';
@@ -571,16 +606,46 @@
     function T2(str) { return str.replace(/\b([Ee])n \{/g, function (m, e) { return (e === 'E' ? 'El' : 'el') + ' {'; }).replace(/\{(\d+)\}/g, function (m, n) { return fmt(dt(off(+n))); }); }
 
     var modal = document.getElementById('modal'), mpanel = document.getElementById('mpanel'), lastFocus = null;
+    var lbx = el('div', 'lbx'); lbx.hidden = true; lbx.setAttribute('role', 'dialog'); lbx.setAttribute('aria-modal', 'true'); lbx.setAttribute('aria-label', 'Captura ampliada');
+    var lbImg = el('img'), lbCap = el('div', 'lbcap'), lbNav = el('div', 'lbnav');
+    var lbPrev = el('button', 'btn ghost', '\u2190 Anterior'), lbNext = el('button', 'btn ghost', 'Siguiente \u2192'), lbClose = el('button', 'btn ghost', 'Cerrar');
+    [lbPrev, lbNext, lbClose].forEach(function (b) { b.type = 'button'; lbNav.appendChild(b); });
+    lbx.appendChild(lbImg); lbx.appendChild(lbCap); lbx.appendChild(lbNav); modal.appendChild(lbx);
+    var lbKeys = [], lbI = 0, lbOpener = null;
+    function showShot() {
+      var sh = QA_SHOTS[lbKeys[lbI]];
+      lbImg.src = sh[0]; lbImg.alt = sh[1] + '. ' + sh[2];
+      lbCap.textContent = ''; lbCap.appendChild(document.createTextNode(sh[1] + ' (' + (lbI + 1) + '/' + lbKeys.length + ')')); lbCap.appendChild(el('small', '', sh[2]));
+      lbPrev.disabled = lbI === 0; lbNext.disabled = lbI === lbKeys.length - 1;
+    }
+    function openShot(keys, i, opener) { lbKeys = keys; lbI = i; lbOpener = opener; showShot(); lbx.hidden = false; lbClose.focus(); }
+    function closeShot() { lbx.hidden = true; if (lbOpener && lbOpener.focus) lbOpener.focus(); }
+    lbPrev.addEventListener('click', function () { if (lbI > 0) { lbI--; showShot(); } });
+    lbNext.addEventListener('click', function () { if (lbI < lbKeys.length - 1) { lbI++; showShot(); } });
+    lbClose.addEventListener('click', closeShot);
+    lbx.addEventListener('mousedown', function (e) { if (e.target === lbx) closeShot(); });
     function closeDetail() {
+      lbx.hidden = true;
       modal.hidden = true;
       document.body.classList.remove('mopen');
       document.removeEventListener('keydown', onKey);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     function onKey(e) {
+      if (!lbx.hidden) {
+        if (e.key === 'Escape') { closeShot(); return; }
+        if (e.key === 'ArrowLeft') { lbPrev.click(); return; }
+        if (e.key === 'ArrowRight') { lbNext.click(); return; }
+        if (e.key === 'Tab') {
+          var lf = [lbPrev, lbNext, lbClose].filter(function (b) { return !b.disabled; });
+          var li = lf.indexOf(document.activeElement); e.preventDefault();
+          lf[(li + (e.shiftKey ? lf.length - 1 : 1)) % lf.length].focus();
+        }
+        return;
+      }
       if (e.key === 'Escape') { closeDetail(); return; }
       if (e.key !== 'Tab') return;
-      var f = [].slice.call(mpanel.querySelectorAll('button:not([disabled]), a[href], summary')).filter(function (x) { return x.offsetParent !== null; });
+      var f = [].slice.call(mpanel.querySelectorAll('button:not([disabled]), a[href], summary, video[controls]')).filter(function (x) { return x.offsetParent !== null; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -633,6 +698,25 @@
         dr.appendChild(el('span', 'mp', 'La grabación todavía no está disponible.'));
       }
       mpanel.appendChild(dr);
+
+      // Recorrido por el ambiente QA (video + capturas)
+      var qa = QA[jh];
+      if (qa) {
+        mpanel.appendChild(el('h4', '', 'Recorrido por el ambiente QA'));
+        mpanel.appendChild(el('p', 'mp', qa.note + ' Son capturas reales del QA del 22/12/2026 armadas como video; no reemplazan la grabación de la demo.'));
+        var vid = el('video', 'mvid'); vid.controls = true; vid.preload = 'metadata'; vid.setAttribute('playsinline', ''); vid.poster = qa.poster; vid.src = qa.video;
+        vid.setAttribute('aria-label', 'Video del recorrido por el ambiente QA: ' + c.what); vid.style.marginTop = '8px';
+        mpanel.appendChild(vid);
+        var gal = el('div', 'qgal');
+        qa.keys.forEach(function (k, i) {
+          var sh = QA_SHOTS[k], b = el('button', 'qth'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar captura: ' + sh[1]);
+          var im = el('img'); im.src = sh[0]; im.alt = sh[1] + '. ' + sh[2]; im.loading = 'lazy'; b.appendChild(im);
+          b.appendChild(el('span', '', sh[1]));
+          b.addEventListener('click', function () { openShot(qa.keys, i, b); });
+          gal.appendChild(b);
+        });
+        mpanel.appendChild(gal);
+      }
 
       // Dependencias y supuestos (de las notas de las historias en Jira y del plan)
       var notes = c.needs.map(function (n) { return { t: T2(n) }; });
