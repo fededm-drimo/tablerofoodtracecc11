@@ -86,12 +86,13 @@
   .head-week .lab, .head-day .lab, .hitos .lab { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-l); font-weight: 700; }
   .wk { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); padding: 5px 6px; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; }
   .wk em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 6px; }
-  .head-day { height: 44px; }
+  .head-day { height: 38px; }
   .dy { position: absolute; top: 0; bottom: 0; width: var(--cw); text-align: center; font-size: 11px; line-height: 1.2; padding-top: 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .dy b { display: block; color: var(--fg); font-size: 12px; font-weight: 700; }
-  .dy i { display: block; font-style: normal; font-size: 10px; }
+  .dy span { display: block; font-size: 10px; }
+  .dy i { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: var(--fg); }
   .dy.we { opacity: 0.6; }
-  .dy.hol, .dy.hol b { color: var(--warn); }
+  .dy.hol, .dy.hol i { color: var(--warn); }
   .hitos { height: 58px; }
   .mk { position: absolute; width: 14px; height: 14px; margin-left: -7px; box-sizing: border-box; }
   .mk.prod { background: var(--ink); transform: rotate(45deg) scale(0.82); }
@@ -203,7 +204,7 @@
   <section class="deliv" id="deliv"></section>
 
   <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras muestran los días de trabajo que marca el plan técnico para cada una; una historia que continúa en otra semana aparece de nuevo en el entregable donde sigue. Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 21/12/2026 13:32 (hora de Chile). Estados de las historias según Jira al <span id="jira">21/12/2026 13:32</span>.</p>
+  <p class="upd">Última actualización: 22/12/2026 11:15 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:15</span>.</p>
 </main>
 
 <script>
@@ -258,40 +259,37 @@
         { k: 'FT1-4', segs: [[0, 4]] },
         { k: 'FT1-5', segs: [[1, 4]] },
         { k: 'FT1-6', segs: [[3, 4], [7, 8]], note: 'PWA y base local' },
-        { k: 'FT1-10', segs: [[3, 3], [7, 8]], note: 'cola y sincronización' },
         { k: 'FT1-7', segs: [[7, 11]] },
-        { k: 'FT1-11', segs: [[9, 9]], note: 'respuesta 409 y registro' },
-        { k: 'FT1-13', segs: [[2, 2], [10, 10]], note: 'API de borradores en QA' }
+        { k: 'FT1-10', segs: [[3, 3], [7, 8]], note: 'cola y sincronización' },
+        { k: 'FT1-11', segs: [[9, 9]], note: 'respuesta 409 y registro' }
       ],
-      extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos, el armado sin señal en PC y en tablet en modo avión y la API de borradores, con demo interna.' },
+      extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos y el armado sin señal en PC y en tablet en modo avión, con demo interna. La API de borradores también llega a QA en esta etapa y se ve en E3.' },
     { id: 'E2', jh: 2, name: 'Offline completo en producción', hito: 'H2', status: 'curso', span: [14, 18],
       marks: [{ d: 17, t: 'demo' }, { d: 18, t: 'prod' }],
       chips: [{ t: 'uat', n: 17, l: 'UAT de conectividad (pruebas en tablet de Aramark)' }, { t: 'prod', n: 18, l: 'Producción (H2)' }],
       rows: [
+        { k: 'FT1-6', segs: [[16, 16]], note: 'actualización segura' },
         { k: 'FT1-8', segs: [[14, 17]] },
         { k: 'FT1-9', segs: [[15, 17]] },
         { k: 'FT1-11', segs: [[15, 17]], note: 'columna "Estado de envío"' },
-        { k: 'FT1-12', segs: [[16, 17]] },
-        { k: 'FT1-6', segs: [[16, 16]], note: 'actualización segura' },
-        { k: 'FT1-16', segs: [[14, 14]], note: 'migración de P2 en QA' },
-        { k: 'FT1-22', segs: [[14, 14]], note: 'tabla de auditoría' }
+        { k: 'FT1-12', segs: [[16, 17]] }
       ],
       extra: 'UAT de conectividad con Aramark en {17}, con pruebas en su tablet, y paso a producción en {18}, con demo y guía para usuarios. Es un UAT propio, separado del de borradores y aprobadores.' },
     { id: 'E3', jh: 3, name: 'P1 y P2 completos en QA', hito: '', status: 'pendiente', span: [21, 25],
       marks: [{ d: 25, t: 'qa' }],
       chips: [{ t: 'qa', n: 25, l: 'QA (demo a Aramark)' }],
       rows: [
-        { k: 'FT1-13', segs: [[21, 22]], note: 'doble guardado y aviso de versión' },
+        { k: 'FT1-13', segs: [[2, 2], [10, 10], [21, 22]], note: 'API en QA y luego doble guardado y aviso de versión' },
         { k: 'FT1-14', segs: [[21, 21]] },
         { k: 'FT1-15', segs: [[22, 22]] },
-        { k: 'FT1-20', segs: [[21, 22]] },
-        { k: 'FT1-21', segs: [[21, 21]] },
-        { k: 'FT1-19', segs: [[22, 22]] },
+        { k: 'FT1-16', segs: [[14, 14], [24, 25]], note: 'migración en QA y luego mantenedor con respaldos' },
         { k: 'FT1-17', segs: [[23, 23]] },
         { k: 'FT1-18', segs: [[23, 24]] },
-        { k: 'FT1-22', segs: [[23, 24]] },
-        { k: 'FT1-23', segs: [[24, 24]] },
-        { k: 'FT1-16', segs: [[24, 25]], note: 'mantenedor con respaldos' }
+        { k: 'FT1-19', segs: [[22, 22]] },
+        { k: 'FT1-20', segs: [[21, 22]] },
+        { k: 'FT1-21', segs: [[21, 21]] },
+        { k: 'FT1-22', segs: [[14, 14], [23, 24]], note: 'tabla de auditoría en QA' },
+        { k: 'FT1-23', segs: [[24, 24]] }
       ],
       extra: 'En {25} se verifica la migración de aprobadores en QA y se hace la demo a Aramark para validar las reglas.' },
     { id: 'E4', jh: 3, name: 'Cierre: regresión, UAT y producción', hito: 'H3', status: 'pendiente', span: [28, 32],
@@ -442,12 +440,11 @@
     g.appendChild(rw.row);
 
     // Encabezado de días
-    var rd = trackRow('head-day', el('span', '', 'Día N'));
+    var rd = trackRow('head-day', el('span', '', 'Fecha'));
     for (var k = 0; k < DAYS; k++) {
       var d = dt(k);
       var c = el('div', 'dy' + (isWeekend(k) ? ' we' : '') + (hol(k) ? ' hol' : ''));
       c.style.left = left(k);
-      c.appendChild(el('b', '', String(k)));
       c.appendChild(el('span', '', WD[d.getDay()].charAt(0).toUpperCase()));
       c.appendChild(el('i', '', String(d.getDate())));
       if (hol(k)) c.title = 'Feriado: ' + hol(k) + ' (' + fmt(d) + ')';
@@ -458,7 +455,7 @@
     // Hitos
     var rh = trackRow('hitos', el('span', '', 'Hitos'));
     marker(rh.trk, 0, 'start', 10);
-    var l0 = el('span', 'mk-l first', 'Día 0 · kick-off');
+    var l0 = el('span', 'mk-l first', 'Kick-off · ' + fmt(dt(0)));
     l0.style.left = 'calc(var(--cw) * 0 + var(--cw) / 2 + 8px)'; l0.style.top = '30px';
     rh.trk.appendChild(l0);
     HITOS.forEach(function (h) {
@@ -477,10 +474,10 @@
       var dd = el('div', 'd');
       dd.appendChild(badge(gr.status));
       var ds = [], qs = [], us = [], ps = [];
-      gr.chips.forEach(function (c) { if (c.t === 'qa') qs.push(off(c.n)); if (c.t === 'uat') us.push(off(c.n)); if (c.t === 'prod') ps.push(off(c.n)); });
-      if (qs.length) ds.push('QA día ' + qs.join(' y '));
-      if (us.length) ds.push('UAT día ' + us.join(' y '));
-      if (ps.length) ds.push('prod. día ' + ps.join(' y '));
+      gr.chips.forEach(function (c) { var f = fmt(dt(off(c.n))); if (c.t === 'qa') qs.push(f); if (c.t === 'uat') us.push(f); if (c.t === 'prod') ps.push(f); });
+      if (qs.length) ds.push('QA ' + qs.join(' y '));
+      if (us.length) ds.push('UAT ' + us.join(' y '));
+      if (ps.length) ds.push('prod. ' + ps.join(' y '));
       dd.appendChild(el('span', '', ds.join(' · ')));
       lab.appendChild(dd);
       var r = trackRow('grp', null);
@@ -514,7 +511,7 @@
           var b = el('div', 'bar ' + cls);
           b.style.left = left(a0);
           b.style.width = 'calc(var(--cw) * ' + (b0 - a0 + 1) + ' - 4px)';
-          b.title = 'Día ' + a0 + (b0 !== a0 ? ' al ' + b0 : '') + ' · ' + fmt(dt(a0)) + (b0 !== a0 ? ' al ' + fmt(dt(b0)) : '');
+          b.title = fmt(dt(a0)) + (b0 !== a0 ? ' al ' + fmt(dt(b0)) : '');
           r2.trk.appendChild(b);
         });
         g.appendChild(r2.row);
