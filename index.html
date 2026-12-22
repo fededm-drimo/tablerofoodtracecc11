@@ -192,8 +192,8 @@
   .st .tt small { color: var(--muted); }
   .bar { position: absolute; top: 7px; height: 16px; border-radius: 4px; z-index: 2; margin-left: 2px; }
   .bar.pend { opacity: 0.55; }
-  .bar.over { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.38) 0 4px, transparent 4px 8px); outline: 1px dashed var(--st-run); outline-offset: -1px; }
-  .bar.fin::after { content: '\2713'; display: block; text-align: center; font-size: 11px; line-height: 16px; font-weight: 800; color: rgba(0,0,0,0.65); }
+  .bar.run { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.38) 0 4px, transparent 4px 8px); outline: 1px dashed var(--st-run); outline-offset: -1px; }
+  .bar.fin::after { content: '\2713'; display: block; text-align: right; padding-right: 4px; font-size: 11px; line-height: 16px; font-weight: 800; color: rgba(0,0,0,0.65); }
   .bar.p3 { background: var(--p3); } .bar.p1 { background: var(--p1); } .bar.p2 { background: var(--p2); } .bar.all { background: var(--all); }
   .lines { position: absolute; top: 0; bottom: 0; left: var(--lw); width: calc(var(--cw) * var(--days)); pointer-events: none; z-index: 1; }
   .shade { position: absolute; top: 0; bottom: 0; width: var(--cw); }
@@ -268,8 +268,8 @@
     <span><i class="mk prod" style="position:relative;margin:0;width:12px;height:12px"></i>Puesta en producción</span>
     <span><i class="mk demo" style="position:relative;margin:0;width:12px;height:12px"></i>UAT / acta</span>
     <span><i class="sw" style="background:var(--p3);opacity:.55"></i>Por hacer en Jira (barra tenue)</span>
-    <span><i class="sw" style="background:var(--st-run);background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.38) 0 3px,transparent 3px 6px)"></i>En curso, pasada de su fecha</span>
-    <span><i class="sw" style="background:var(--p3);color:#000;font-size:9px;line-height:10px;text-align:center">✓</i>Cerrada en Jira</span>
+    <span><i class="sw" style="background:var(--st-run);background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.38) 0 3px,transparent 3px 6px)"></i>En curso en Jira (barra rayada)</span>
+    <span><i class="sw" style="background:var(--p3);color:#000;font-size:9px;line-height:10px;text-align:center">✓</i>Terminada en Jira (barra con ✓)</span>
     <span><i class="sw we"></i>Fin de semana</span>
     <span><i class="sw ho"></i>Feriado</span>
   </div>
@@ -287,8 +287,8 @@
   <h2>Historias de cada entregable</h2>
   <section class="deliv" id="deliv"></section>
 
-  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras siguen el plan técnico pero se ajustan a Jira: una historia en Listo termina el día en que se cerró, una en curso que pasó su fecha se extiende (con rayas) hasta la fecha de esta actualización, una que sigue en Por hacer no muestra días ya pasados, y ninguna empieza antes del inicio de su sprint. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
-  <p class="upd">Última actualización: 22/12/2026 11:33 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:33</span>.</p>
+  <p class="foot">Las historias y sus estados son los del proyecto FT1 en Jira (drimo.atlassian.net): Por hacer se muestra como Pendiente, En curso como En curso y Listo como Listo, con la fecha en que se cerró. Un entregable está Entregado cuando todas las historias de su hito están en Listo, En curso cuando alguna ya avanzó, y Demorado si pasa su fecha sin terminar. Las barras de las historias de conectividad salen de Jira: empiezan el día en que pasaron a En curso y terminan el día en que pasaron a Listo (con ✓); si siguen abiertas, la barra rayada llega hasta la fecha de esta actualización. Las historias de borradores y aprobadores, que siguen en Por hacer, usan las fechas del plan técnico, sin días ya pasados. El Sprint 1 tiene fechas en Jira (11 al 25 de diciembre); los Sprints 2 y 3 todavía no, por lo que sus historias siguen las fechas del plan. El avance real suma las historias en Listo y, con la mitad de su peso, las que están En curso, sobre las 20 del proyecto; el avance esperado es el tiempo transcurrido sobre el total, en días hábiles, de 7 de diciembre al acta; el semáforo se calcula con la diferencia en puntos porcentuales (verde hasta 10 puntos por debajo, amarillo entre 10 y 30, rojo más de 30). Los fines de semana y los feriados se saltean: los feriados se muestran en rojo y empujan un día el resto del plan.</p>
+  <p class="upd">Última actualización: 22/12/2026 11:40 (hora de Chile). Estados de las historias según Jira al <span id="jira">22/12/2026 11:40</span>.</p>
 </main>
 
 <div class="modal" id="modal" hidden><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mtitle" id="mpanel"></div></div>
@@ -326,8 +326,10 @@
   var STORY_ST = { 'FT1-4': 'listo', 'FT1-5': 'listo', 'FT1-6': 'listo', 'FT1-7': 'curso', 'FT1-8': 'listo', 'FT1-9': 'listo', 'FT1-10': 'listo', 'FT1-11': 'listo', 'FT1-12': 'listo' };
   // Fecha y hora (Chile) en que Jira marcó cada historia como Listo.
   var STORY_DONE = { 'FT1-4': '21/12 10:03', 'FT1-5': '21/12 10:03', 'FT1-6': '21/12 10:03', 'FT1-8': '21/12 10:03', 'FT1-9': '21/12 10:03', 'FT1-10': '21/12 10:03', 'FT1-11': '21/12 10:03', 'FT1-12': '21/12 10:02' };
-  // Hito de salida a producción de cada historia, según las etiquetas Hito1, Hito2 y Hito3 de Jira.
-  var STORY_HITO = { 'FT1-4': 1, 'FT1-5': 1, 'FT1-6': 2, 'FT1-7': 2, 'FT1-8': 2, 'FT1-9': 2, 'FT1-10': 2, 'FT1-11': 2, 'FT1-12': 2, 'FT1-13': 3, 'FT1-14': 3, 'FT1-15': 3, 'FT1-16': 3, 'FT1-17': 3, 'FT1-18': 3, 'FT1-19': 3, 'FT1-20': 3, 'FT1-21': 3, 'FT1-22': 3, 'FT1-23': 3 };
+  // Fecha y hora (Chile) en que Jira pasó cada historia a En curso por primera vez.
+  var STORY_START = { 'FT1-4': '14/12 18:28', 'FT1-5': '14/12 18:28', 'FT1-6': '14/12 18:28', 'FT1-7': '11/12 10:08', 'FT1-8': '11/12 10:08', 'FT1-9': '14/12 18:28', 'FT1-10': '14/12 18:28', 'FT1-11': '14/12 18:28', 'FT1-12': '14/12 18:28' };
+  // Entregable (H1, H2, H3) de cada historia. En offline se reparte según las fechas de Jira: H1 lo que se cerró para el 21/12 y H2 lo que sigue abierto o llega después; P1 y P2 salen en H3.
+  var STORY_HITO = { 'FT1-4': 1, 'FT1-5': 1, 'FT1-6': 1, 'FT1-7': 2, 'FT1-8': 1, 'FT1-9': 1, 'FT1-10': 1, 'FT1-11': 2, 'FT1-12': 2, 'FT1-13': 3, 'FT1-14': 3, 'FT1-15': 3, 'FT1-16': 3, 'FT1-17': 3, 'FT1-18': 3, 'FT1-19': 3, 'FT1-20': 3, 'FT1-21': 3, 'FT1-22': 3, 'FT1-23': 3 };
   // Estado de un hito a partir de sus historias en Jira. (Demorado se marca a mano si pasa la fecha sin terminar.)
   function hitoStatus(h) {
     var ks = Object.keys(STORY_HITO).filter(function (k) { return STORY_HITO[k] === h; });
@@ -342,23 +344,21 @@
       marks: [{ d: 11, t: 'qa' }, { d: 14, t: 'prod' }],
       chips: [{ t: 'qa', n: 11, l: 'QA (mejora de conexión y armado sin señal)' }, { t: 'prod', n: 14, l: 'Producción (H1)' }],
       rows: [
-        { k: 'FT1-4', segs: [[0, 4]] },
-        { k: 'FT1-5', segs: [[1, 4]] },
-        { k: 'FT1-6', segs: [[3, 4], [7, 8]], note: 'PWA y base local' },
-        { k: 'FT1-7', segs: [[7, 11]] },
-        { k: 'FT1-10', segs: [[3, 3], [7, 8]], note: 'cola y sincronización' },
-        { k: 'FT1-11', segs: [[9, 9]], note: 'respuesta 409 y registro' }
+        { k: 'FT1-4', segs: [[0, 0]] },
+        { k: 'FT1-5', segs: [[0, 0]] },
+        { k: 'FT1-6', segs: [[0, 0]] },
+        { k: 'FT1-8', segs: [[0, 0]] },
+        { k: 'FT1-9', segs: [[0, 0]] },
+        { k: 'FT1-10', segs: [[0, 0]] }
       ],
       extra: 'La mejora inmediata (reintentos, aviso sin conexión y sesión de 12 h) pasa a QA en {11} y a producción en {14}. En QA quedan además la PWA instalable, la migración de base de datos y el armado sin señal en PC y en tablet en modo avión, con demo interna.' },
     { id: 'E2', jh: 2, name: 'Offline completo en producción', hito: 'H2', status: 'curso', span: [14, 18],
       marks: [{ d: 17, t: 'demo' }, { d: 18, t: 'prod' }],
       chips: [{ t: 'uat', n: 17, l: 'UAT de conectividad (pruebas en tablet de Aramark)' }, { t: 'prod', n: 18, l: 'Producción (H2)' }],
       rows: [
-        { k: 'FT1-6', segs: [[16, 16]], note: 'actualización segura' },
-        { k: 'FT1-8', segs: [[14, 17]] },
-        { k: 'FT1-9', segs: [[15, 17]] },
-        { k: 'FT1-11', segs: [[15, 17]], note: 'columna "Estado de envío"' },
-        { k: 'FT1-12', segs: [[16, 17]] }
+        { k: 'FT1-7', segs: [[0, 0]] },
+        { k: 'FT1-11', segs: [[0, 0]] },
+        { k: 'FT1-12', segs: [[0, 0]] }
       ],
       extra: 'UAT de conectividad con Aramark en {17}, con pruebas en su tablet, y paso a producción en {18}, con demo y guía para usuarios. Es un UAT propio, separado del de borradores y aprobadores.' },
     { id: 'E3', jh: 3, name: 'P1 y P2 completos en QA', hito: '', status: 'pendiente', span: [21, 25],
@@ -492,6 +492,7 @@
       var m = /(\d+)\/(\d+)/.exec(STORY_DONE[k] || '');
       return m ? nomOf(new Date(snapDate.getFullYear(), +m[2] - 1, +m[1])) : SNAPN;
     }
+    function dateOf(str) { var m = /(\d+)\/(\d+)/.exec(str); return new Date(snapDate.getFullYear(), +m[2] - 1, +m[1]); }
     function sprintOf(k) { return SPRINTS.filter(function (x) { return x.keys.indexOf(k) >= 0; })[0]; }
     SPRINTS.forEach(function (x) {
       x.s0 = x.start ? nomOf(parse(x.start)) : null;
@@ -500,20 +501,27 @@
     // Ajusta las barras de una historia a su estado en Jira y a las fechas de su sprint.
     function adjust(k, segs) {
       var st = STORY_ST[k] || 'pendiente', sp = sprintOf(k), s0 = sp ? sp.s0 : null, out = [];
+      if (STORY_START[k] && (st === 'listo' || st === 'curso')) {
+        // La barra va de la fecha en que Jira la pasó a En curso hasta la fecha en que la pasó a Listo (o hasta hoy si sigue abierta).
+        var sN = nomOf(dateOf(STORY_START[k])), eN = st === 'listo' ? doneN(k) : SNAPN;
+        var a1 = off(sN), b1 = off(Math.max(sN, eN));
+        return [{ a: a1, b: b1, st: st, fin: st === 'listo', run: st === 'curso',
+          tip: 'En curso desde el ' + fmt(dateOf(STORY_START[k])) + (st === 'listo' ? ' · Listo el ' + fmt(dateOf(STORY_DONE[k])) : ' · sigue en curso al ' + fmt(snapDate)) }];
+      }
       if (st === 'listo') {
         var dn = doneN(k);
         segs.forEach(function (sg) {
           var a = s0 != null ? Math.max(sg[0], s0) : sg[0], b = Math.min(sg[1], dn);
           if (a <= b) out.push({ a: off(a), b: off(b), st: st });
         });
-        if (!out.length) out.push({ a: off(dn), b: off(dn), st: st, fin: true });
+        if (!out.length) out.push({ a: off(dn), b: off(dn), st: st, fin: true, fb: true, tip: 'Cerrada en Jira (Listo) el ' + fmt(dt(off(dn))) });
       } else if (st === 'curso') {
         segs.forEach(function (sg) {
           var a = s0 != null ? Math.max(sg[0], s0) : sg[0];
           out.push({ a: off(a), b: off(Math.max(a, sg[1])), st: st });
         });
         var last = out[out.length - 1], snapR = off(SNAPN);
-        if (last.b < snapR) out.push({ a: WORK[WORK.indexOf(last.b) + 1], b: snapR, st: st, over: true });
+        if (last.b < snapR) out.push({ a: WORK[WORK.indexOf(last.b) + 1], b: snapR, st: st, run: true });
       } else {
         segs.forEach(function (sg) {
           if (sg[1] >= SNAPN) out.push({ a: off(Math.max(sg[0], SNAPN)), b: off(sg[1]), st: st });
@@ -586,7 +594,7 @@
       // Fechas
       var start = 1e9;
       GROUPS.forEach(function (gr) { gr.rows.forEach(function (row) {
-        if (row.k && STORY_HITO[row.k] === jh && row.adj) row.adj.forEach(function (sg) { if (!sg.fin) start = Math.min(start, sg.a); });
+        if (row.k && STORY_HITO[row.k] === jh && row.adj) row.adj.forEach(function (sg) { if (!sg.fb) start = Math.min(start, sg.a); });
       }); });
       var doneDates = keys.filter(function (k) { return STORY_ST[k] === 'listo'; }).map(function (k) { return doneN(k); });
       mpanel.appendChild(el('h4', '', 'Fechas'));
@@ -644,7 +652,8 @@
         sum.appendChild(el('span', 'stt', info[1]));
         var sb = el('span', 'sb');
         sb.appendChild(badge(STORY_ST[k] || 'pendiente'));
-        if (STORY_DONE[k]) sb.appendChild(el('span', '', STORY_DONE[k].split(' ')[0]));
+        if (STORY_START[k]) sb.appendChild(el('span', '', STORY_START[k].split(' ')[0] + ' \u2192 ' + (STORY_DONE[k] && STORY_ST[k] === 'listo' ? STORY_DONE[k].split(' ')[0] : 'hoy')));
+        else if (STORY_DONE[k]) sb.appendChild(el('span', '', STORY_DONE[k].split(' ')[0]));
         sum.appendChild(sb);
         det.appendChild(sum);
         var body = el('div', 'body');
@@ -848,11 +857,11 @@
         }
         var cls = info ? info[2] : 'all';
         (row.adj || row.segs.map(function (sg) { return { a: off(sg[0]), b: off(sg[1]) }; })).forEach(function (sg) {
-          var b = el('div', 'bar ' + cls + (sg.st === 'pendiente' ? ' pend' : '') + (sg.over ? ' over' : '') + (sg.fin ? ' fin' : ''));
+          var b = el('div', 'bar ' + cls + (sg.st === 'pendiente' ? ' pend' : '') + (sg.run ? ' run' : '') + (sg.fin ? ' fin' : ''));
           b.style.left = left(sg.a);
           b.style.width = 'calc(var(--cw) * ' + (sg.b - sg.a + 1) + ' - 4px)';
           var f = fmt(dt(sg.a)) + (sg.b !== sg.a ? ' al ' + fmt(dt(sg.b)) : '');
-          b.title = sg.over ? 'En curso en Jira, pasada de su fecha planificada: ' + f : (sg.fin ? 'Cerrada en Jira (Listo) el ' + f : f);
+          b.title = sg.tip ? sg.tip : f;
           r2.trk.appendChild(b);
         });
         g.appendChild(r2.row);
